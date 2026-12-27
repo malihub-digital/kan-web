@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Dictionnaire">
+  <section class="page-banner">
+    <div class="kan-container banner-row">
+      <div>
+        <h1>Dictionnaire</h1>
+        <p>Rechercher un mot en français, en bambara latin et en N'Ko.</p>
+      </div>
+      <a
+        href="mailto:contact@malihub.digital?subject=Proposition%20de%20mot%20(Dictionnaire%20Bamanankan)&body=Mot%20en%20fran%C3%A7ais%20%3A%20%0ABambara%20latin%20%3A%20%0AN'Ko%20%3A%20%0AExemple%20d'usage%20%3A%20"
+        class="btn-orange"
+      >
+        Proposer un mot
+      </a>
+    </div>
+  </section>
+
+  <main class="kan-container dict-main">
+    <div class="dict-card">
+      <span class="dict-badge">En préparation</span>
+      <h2>Le lexique en ligne arrive bientôt</h2>
+      <p>
+        Nous préparons la mise en ligne du dictionnaire complet permettant de rechercher
+        instantanément un mot en français, en bambara latin avec les tons et en N'Ko.
+      </p>
+      <p>
+        En attendant, vous pouvez déjà consulter la liste des <a href="/noms-propres">noms propres</a>
+        ou nous envoyer vos suggestions d'entrées par email.
+      </p>
+      <div class="dict-actions">
+        <a href="/noms-propres" class="btn-blue">Voir les noms propres</a>
+        <a
+          href="mailto:contact@malihub.digital?subject=Proposition%20de%20mot%20(Dictionnaire%20Bamanankan)"
+          class="btn-orange"
+        >
+          Écrire à contact@malihub.digital
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <style>
+    .page-banner {
+      background: var(--kan-hero-gradient);
+      color: #ffffff;
+      padding: 2rem 0 2.3rem;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.96rem;
+    }
+
+    .dict-main {
+      padding-top: 2.25rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .dict-card {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-top: 4px solid var(--kan-blue-700);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 720px;
+      box-shadow: var(--kan-shadow);
+    }
+
+    .dict-badge {
+      display: inline-block;
+      background: var(--kan-orange-50);
+      color: var(--kan-orange-600);
+      border: 1px solid var(--kan-orange-100);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .dict-card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.35rem;
+      color: var(--kan-text);
+    }
+
+    .dict-card p {
+      margin: 0 0 0.9rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--kan-muted);
+    }
+
+    .dict-card a:not(.btn-orange):not(.btn-blue) {
+      color: var(--kan-blue-700);
+      font-weight: 600;
+    }
+
+    .dict-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-orange {
+      background: var(--kan-orange-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .btn-blue {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-800);
+      border: 1px solid var(--kan-blue-100);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</Layout>
