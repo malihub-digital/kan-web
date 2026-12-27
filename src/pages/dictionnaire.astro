@@ -103,16 +103,63 @@ function formatPos(pos: string): { label: string; desc: string } | null {
         </div>
 
         <div class="pos-legend">
-          <span class="pos-legend-title">Repères grammaticaux :</span>
-          <span><strong>nom</strong> (nom commun)</span>
-          <span><strong>verbe</strong> (action ou état)</span>
-          <span><strong>adjectif</strong> (qualité)</span>
-          <span><strong>adverbe</strong> (précision)</span>
-          <span><strong>interjection</strong> (exclamation, ex. ah !)</span>
-          <span><strong>postposition</strong> (ex. kɔ́nɔ, lá)</span>
-          <span><strong>pronom</strong> (je, tu, il…)</span>
-          <span><strong>marqueur</strong> (temps/mode, ex. bɛ́)</span>
-          <span><strong>particule</strong> (nuance de phrase)</span>
+          <p class="pos-legend-title">Repères grammaticaux (Français · Bamanankan · ߒߞߏ)</p>
+          <div class="pos-legend-grid">
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>nom</strong> · <span>tɔgɔ</span> · <span dir="rtl" class="font-nko">ߕߐߜߐ</span>
+              </div>
+              <small>Nom commun : personne, objet, lieu ou idée</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>verbe</strong> · <span>wale</span> · <span dir="rtl" class="font-nko">ߥߊߟߋ</span>
+              </div>
+              <small>Action ou état</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>adjectif</strong> · <span>tɔgɔjira</span> · <span dir="rtl" class="font-nko">ߕߐߜߐߖߌߙߊ</span>
+              </div>
+              <small>Qualifie un nom</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>adverbe</strong> · <span>walejira</span> · <span dir="rtl" class="font-nko">ߥߊߟߋߖߌߙߊ</span>
+              </div>
+              <small>Précise un verbe ou une phrase</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>interjection</strong> · <span>kulekan</span> · <span dir="rtl" class="font-nko">ߞߎߟߋߞߊ߲</span>
+              </div>
+              <small>Exclamation ou formule orale (ex. ah !)</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>postposition</strong> · <span>kɔfɛdaɲɛ</span> · <span dir="rtl" class="font-nko">ߞߐߝߍߘߊߢߍ</span>
+              </div>
+              <small>Mot placé après un nom (ex. kɔ́nɔ, lá)</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>pronom</strong> · <span>tɔgɔnɔrɔ</span> · <span dir="rtl" class="font-nko">ߕߐߜߐߣߐߙߐ</span>
+              </div>
+              <small>Remplace un nom (je, tu, il, nous…)</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>marqueur</strong> · <span>waatiyira</span> · <span dir="rtl" class="font-nko">ߥߊ߯ߕߌߦߌߙߊ</span>
+              </div>
+              <small>Indique le temps ou le mode (ex. bɛ́, kà)</small>
+            </div>
+            <div class="pos-legend-item">
+              <div class="pos-legend-head">
+                <strong>particule</strong> · <span>daɲɛnin</span> · <span dir="rtl" class="font-nko">ߘߊߢߍߣߌ߲</span>
+              </div>
+              <small>Petit mot invariable qui nuance la phrase</small>
+            </div>
+          </div>
         </div>
       </div>
     </details>
@@ -346,19 +393,62 @@ function formatPos(pos: string): { label: string; desc: string } | null {
     }
 
     .pos-legend {
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
+      margin-top: 0.95rem;
+      padding-top: 0.95rem;
       border-top: 1px dashed var(--kan-border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 1.1rem;
-      font-size: 0.82rem;
-      color: var(--kan-muted);
     }
 
     .pos-legend-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--kan-blue-900);
+    }
+
+    .pos-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 820px) {
+      .pos-legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .pos-legend-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pos-legend-item {
+      background: var(--kan-surface-soft);
+      border: 1px solid var(--kan-border);
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+    }
+
+    .pos-legend-head {
+      font-size: 0.84rem;
+      color: var(--kan-text);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .pos-legend-head .font-nko {
+      font-size: 0.98rem;
+    }
+
+    .pos-legend-item small {
+      display: block;
+      margin-top: 0.18rem;
+      font-size: 0.76rem;
+      color: var(--kan-muted);
+      line-height: 1.35;
     }
 
     .badge-attested {
