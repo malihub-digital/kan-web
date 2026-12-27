@@ -113,7 +113,8 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
       border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 0.95rem;
-      background: #ffffff;
+      background: var(--kan-surface);
+      color: var(--kan-text);
     }
 
     .np-select {
@@ -121,7 +122,8 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
       border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 0.92rem;
-      background: #ffffff;
+      background: var(--kan-surface);
+      color: var(--kan-text);
     }
 
     .np-count {
@@ -186,7 +188,7 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     }
 
     .copy-nko-btn {
-      background: #ffffff;
+      background: var(--kan-surface-elevated);
       border: 1px solid var(--kan-border-strong);
       color: var(--kan-blue-800);
       border-radius: 8px;

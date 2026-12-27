@@ -1,91 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { loadProperNouns } from '../lib/kan-python';
-import { KAN_DOCS } from '../lib/kan-docs';
-
-const properNouns = await loadProperNouns();
 ---
 
-<Layout title="Portail Kan">
+<Layout title="Accueil">
   <section class="hero">
-    <div class="kan-container hero-grid">
-      <div class="hero-copy">
-        <span class="hero-eyebrow">Portail linguistique · Malihub Digital</span>
-        <h1>
-          Outils et normes pour le <span class="accent-orange">Bamanankan</span> &amp; le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span>
-        </h1>
-        <p class="hero-lead">
-          Kan rassemble un traducteur hybride déterministe + IA, les normes d'écriture tonale et N'Ko du Mali,
-          la méthode <strong>Français explicite</strong> et un référentiel de <strong>{properNouns.length} noms propres</strong> attestés.
-        </p>
-        <div class="hero-cta">
-          <a href="/traducteur" class="btn-orange">Ouvrir le Traducteur</a>
-          <a href="/regles" class="btn-outline-light">Lire les Normes &amp; Règles</a>
-        </div>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-card">
-          <span class="stat-num">5</span>
-          <span class="stat-label">Langues &amp; registres (FR, EN, FR explicite, BM, N'Ko)</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">{properNouns.length}</span>
-          <span class="stat-label">Noms propres attestés en Latin tonal &amp; N'Ko</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">{KAN_DOCS.length}</span>
-          <span class="stat-label">Guides de référence &amp; normes linguistiques</span>
-        </div>
+    <div class="kan-container hero-inner">
+      <span class="hero-eyebrow">Portail des langues du Mali</span>
+      <h1>
+        Écrire et traduire le <span class="accent-orange">Bamanankan</span> et le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span>
+      </h1>
+      <p class="hero-lead">
+        Kan réunit au même endroit un traducteur, les règles d'écriture du bambara au Mali,
+        la liste des noms propres et la méthode du français explicite.
+      </p>
+      <div class="hero-cta">
+        <a href="/traducteur" class="btn-orange">Ouvrir le Traducteur</a>
+        <a href="/regles" class="btn-outline-light">Lire les règles</a>
       </div>
     </div>
   </section>
 
   <main class="kan-container portal-main">
     <div class="section-head">
-      <h2>Explorer le portail</h2>
-      <p>Accédez aux outils, normes et données issus du dépôt public <code>malihub-digital/kan</code>.</p>
+      <h2>Que voulez-vous faire ?</h2>
     </div>
 
     <div class="cards-grid">
       <a href="/traducteur" class="portal-card card-featured">
-        <div class="card-tag tag-orange">Outil interactif</div>
+        <div class="card-tag tag-orange">Outil</div>
         <h3>Traducteur</h3>
         <p>
-          Traduisez entre Français, Anglais, Français explicite, Bambara latin (Profil C) et N'Ko Mali,
-          avec transcodage déterministe et vérification <code>nko_check.py</code>.
+          Traduisez entre le français, l'anglais, le français explicite, le bambara latin et le N'Ko.
         </p>
-        <span class="card-link">Accéder au traducteur →</span>
+        <span class="card-link">Ouvrir le traducteur →</span>
       </a>
 
       <a href="/regles" class="portal-card">
-        <div class="card-tag tag-blue">Documentation</div>
+        <div class="card-tag tag-blue">Guides</div>
         <h3>Normes &amp; Règles</h3>
         <p>
-          Consultez les spécifications officielles : Bamanankan en N'Ko (Standard Mali), orthographe tonale
-          Profil C et règles d'écriture des noms propres.
+          Lisez les règles simples pour écrire le bambara avec les tons et en écriture N'Ko du Mali.
         </p>
-        <span class="card-link">Lire les normes →</span>
+        <span class="card-link">Voir les règles →</span>
       </a>
 
       <a href="/noms-propres" class="portal-card">
-        <div class="card-tag tag-blue">Référentiel</div>
+        <div class="card-tag tag-blue">Liste</div>
         <h3>Noms propres</h3>
         <p>
-          Recherchez et copiez les {properNouns.length} noms propres (lieux, institutions, personnalités)
-          avec leurs équivalents en Bambara latin tonal et en N'Ko.
+          Cherchez un lieu, une ville ou un nom et copiez son écriture correcte en bambara et en N'Ko.
         </p>
-        <span class="card-link">Parcourir la table →</span>
+        <span class="card-link">Chercher un nom →</span>
       </a>
 
       <a href="/francais-explicite" class="portal-card">
         <div class="card-tag tag-orange">Méthode</div>
         <h3>Français explicite</h3>
         <p>
-          Découvrez les règles de pré-édition qui déplient les phrases administratives et abstraites
-          avant leur traduction naturelle en bambara et en N'Ko.
+          Apprenez à simplifier une phrase française difficile avant de la traduire en bambara.
         </p>
-        <span class="card-link">Découvrir la méthode →</span>
+        <span class="card-link">Lire la méthode →</span>
       </a>
     </div>
   </main>
@@ -94,20 +68,11 @@ const properNouns = await loadProperNouns();
     .hero {
       background: var(--kan-hero-gradient);
       color: #ffffff;
-      padding: 3rem 0 3.5rem;
+      padding: 3.25rem 0 3.75rem;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.9fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
+    .hero-inner {
+      max-width: 780px;
     }
 
     .hero-eyebrow {
@@ -119,14 +84,14 @@ const properNouns = await loadProperNouns();
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
+      padding: 0.28rem 0.8rem;
       border-radius: 999px;
       margin-bottom: 1rem;
     }
 
-    .hero-copy h1 {
+    .hero h1 {
       margin: 0 0 1rem;
-      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
       line-height: 1.2;
       color: #ffffff;
     }
@@ -136,11 +101,11 @@ const properNouns = await loadProperNouns();
     }
 
     .hero-lead {
-      margin: 0 0 1.6rem;
-      font-size: 1.04rem;
+      margin: 0 0 1.75rem;
+      font-size: 1.06rem;
       line-height: 1.65;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 60ch;
+      max-width: 58ch;
     }
 
     .hero-cta {
@@ -156,7 +121,7 @@ const properNouns = await loadProperNouns();
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      padding: 0.78rem 1.35rem;
+      padding: 0.8rem 1.4rem;
       border-radius: 10px;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
       transition: transform 0.15s ease, filter 0.15s ease;
@@ -175,7 +140,7 @@ const properNouns = await loadProperNouns();
       border: 1px solid rgba(255, 255, 255, 0.28);
       text-decoration: none;
       font-weight: 600;
-      padding: 0.78rem 1.25rem;
+      padding: 0.8rem 1.3rem;
       border-radius: 10px;
       transition: background 0.15s ease;
     }
@@ -184,54 +149,19 @@ const properNouns = await loadProperNouns();
       background: rgba(255, 255, 255, 0.2);
     }
 
-    .hero-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .stat-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .stat-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--kan-orange-400);
-      min-width: 3.2rem;
-    }
-
-    .stat-label {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.4;
-    }
-
     .portal-main {
       padding-top: 2.5rem;
       padding-bottom: 3.5rem;
     }
 
     .section-head {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .section-head h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.5rem;
-      color: var(--kan-blue-950);
-    }
-
-    .section-head p {
       margin: 0;
-      color: var(--kan-muted);
-      font-size: 0.95rem;
+      font-size: 1.45rem;
+      color: var(--kan-text);
     }
 
     .cards-grid {
@@ -294,12 +224,12 @@ const properNouns = await loadProperNouns();
     .portal-card h3 {
       margin: 0 0 0.5rem;
       font-size: 1.22rem;
-      color: var(--kan-blue-950);
+      color: var(--kan-text);
     }
 
     .portal-card p {
       margin: 0 0 1.15rem;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       line-height: 1.6;
       color: var(--kan-muted);
       flex: 1;

@@ -123,7 +123,7 @@ export async function translateText(
   if (sourceLang === 'bm-latn' && targetLang === 'nqo') {
     const nko = await latinToNko(cleanText);
     const check = await checkNko(nko);
-    steps.push({ label: "Transcodage déterministe Latin → N'Ko", lang: 'nqo', text: nko, mode: 'deterministic' });
+    steps.push({ label: "Passage direct Latin → N'Ko", lang: 'nqo', text: nko, mode: 'deterministic' });
     return {
       translation: nko,
       sourceLang,
@@ -138,7 +138,7 @@ export async function translateText(
 
   if (sourceLang === 'nqo' && targetLang === 'bm-latn') {
     const latin = await nkoToLatin(cleanText);
-    steps.push({ label: "Transcodage déterministe N'Ko → Latin", lang: 'bm-latn', text: latin, mode: 'deterministic' });
+    steps.push({ label: "Passage direct N'Ko → Latin", lang: 'bm-latn', text: latin, mode: 'deterministic' });
     return {
       translation: latin,
       sourceLang,
@@ -159,7 +159,7 @@ export async function translateText(
   if (workingLang === 'nqo') {
     workingText = await nkoToLatin(workingText);
     workingLang = 'bm-latn';
-    steps.push({ label: "Transcodage déterministe N'Ko → Bambara latin", lang: 'bm-latn', text: workingText, mode: 'deterministic' });
+    steps.push({ label: "Passage direct N'Ko → Bambara latin", lang: 'bm-latn', text: workingText, mode: 'deterministic' });
   }
 
   // Si on demande Français explicite (soit comme cible, soit comme pivot vers Bambara/N'Ko)
@@ -178,7 +178,7 @@ export async function translateText(
     usedModel = res.model;
     workingText = res.text;
     workingLang = 'fr-explicit';
-    steps.push({ label: 'Pré-édition en Français explicite', lang: 'fr-explicit', text: workingText, mode: 'llm' });
+    steps.push({ label: 'Réécriture en Français explicite', lang: 'fr-explicit', text: workingText, mode: 'llm' });
 
     if (targetLang === 'fr-explicit') {
       return {

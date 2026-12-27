@@ -9,7 +9,7 @@ const langEntries = Object.entries(LANGUAGES);
   <section class="page-banner">
     <div class="kan-container">
       <h1>Traducteur</h1>
-      <p>Français, Anglais, Français explicite, Bambara latin (Profil C) &amp; N'Ko (Bamanankan Mali).</p>
+      <p>Traduisez entre le français, l'anglais, le français explicite, le bambara latin et le N'Ko.</p>
     </div>
   </section>
 
@@ -137,7 +137,7 @@ const langEntries = Object.entries(LANGUAGES);
             data-tgt="nqo"
             data-text="Áw ní sɔ̀gɔma, ń bɛ́ táa Bàmakɔ́ bí."
           >
-            Déterministe (BM → N'Ko)
+            Bambara → N'Ko
           </button>
           <button
             type="button"
@@ -155,7 +155,7 @@ const langEntries = Object.entries(LANGUAGES);
     <div id="error-banner" class="error-banner" hidden role="alert"></div>
 
     <details id="details-panel" class="details-panel" hidden>
-      <summary>Détails du pipeline &amp; vérification linguistique</summary>
+      <summary>Étapes de traduction et vérification</summary>
       <div id="details-body" class="details-body"></div>
     </details>
   </main>
@@ -250,7 +250,7 @@ const langEntries = Object.entries(LANGUAGES);
       font-weight: 600;
       border: 1px solid var(--kan-border-strong);
       border-radius: 9px;
-      background: #ffffff;
+      background: var(--kan-surface-elevated);
       color: var(--kan-text);
     }
 
@@ -268,7 +268,7 @@ const langEntries = Object.entries(LANGUAGES);
       height: 40px;
       border-radius: 999px;
       border: 1px solid var(--kan-border-strong);
-      background: #ffffff;
+      background: var(--kan-surface-elevated);
       color: var(--kan-blue-800);
       font-size: 1.15rem;
       cursor: pointer;
@@ -312,7 +312,7 @@ const langEntries = Object.entries(LANGUAGES);
     }
 
     .pane-target {
-      background: linear-gradient(180deg, #fafcff 0%, #f1f5fd 100%);
+      background: var(--kan-target-bg);
     }
 
     .pane-textarea {
@@ -387,7 +387,7 @@ const langEntries = Object.entries(LANGUAGES);
     }
 
     .btn-subtle {
-      background: #ffffff;
+      background: var(--kan-surface-elevated);
       border: 1px solid var(--kan-border-strong);
       color: var(--kan-text);
       border-radius: 9px;
@@ -442,7 +442,7 @@ const langEntries = Object.entries(LANGUAGES);
     }
 
     .chip {
-      background: #ffffff;
+      background: var(--kan-surface-elevated);
       border: 1px solid var(--kan-border-strong);
       border-radius: 999px;
       padding: 0.32rem 0.8rem;
@@ -623,10 +623,10 @@ const langEntries = Object.entries(LANGUAGES);
 
         const modeLabel =
           data.mode === 'deterministic'
-            ? 'Déterministe (0 coût IA)'
+            ? 'Direct'
             : data.mode === 'hybrid'
-              ? `Hybride (${data.model || 'LLM'} + Python)`
-              : `IA (${data.model || 'LLM'})`;
+              ? 'Traduction + vérification'
+              : 'Traduction';
         metaInfoEl.textContent = `${modeLabel} · ${data.durationMs} ms`;
 
         const parts: string[] = [];
@@ -634,8 +634,8 @@ const langEntries = Object.entries(LANGUAGES);
           for (const step of data.steps) {
             const badge =
               step.mode === 'deterministic'
-                ? '<span class="badge-det">Déterministe</span>'
-                : '<span class="badge-llm">IA</span>';
+                ? '<span class="badge-det">Direct</span>'
+                : '<span class="badge-llm">Traduction</span>';
             const dir = step.lang === 'nqo' ? 'dir="rtl" class="font-nko"' : 'dir="ltr"';
             parts.push(
               `<div class="step-card"><div class="step-head"><strong>${escapeHtml(step.label)}</strong>${badge}</div><div ${dir}>${escapeHtml(step.text)}</div></div>`
@@ -643,9 +643,9 @@ const langEntries = Object.entries(LANGUAGES);
           }
         }
         if (data.check) {
-          const status = data.check.ok ? '✅ Conforme' : '⚠️ Points d’attention';
+          const status = data.check.ok ? '✅ Conforme' : '⚠️ À vérifier';
           parts.push(
-            `<div class="step-card"><div class="step-head"><strong>Vérification nko_check.py</strong><span>${status}</span></div><pre style="margin:0;white-space:pre-wrap;font-size:0.85rem;">${escapeHtml(data.check.output)}</pre></div>`
+            `<div class="step-card"><div class="step-head"><strong>Vérification N'Ko</strong><span>${status}</span></div><pre style="margin:0;white-space:pre-wrap;font-size:0.85rem;">${escapeHtml(data.check.output)}</pre></div>`
           );
         }
         if (Array.isArray(data.properNouns) && data.properNouns.length > 0) {
@@ -656,7 +656,7 @@ const langEntries = Object.entries(LANGUAGES);
             )
             .join('');
           parts.push(
-            `<div class="step-card"><div class="step-head"><strong>Noms propres reconnus (noms_propres.tsv)</strong></div><ul style="margin:0;padding-left:1.2rem;">${rows}</ul></div>`
+            `<div class="step-card"><div class="step-head"><strong>Noms propres reconnus</strong></div><ul style="margin:0;padding-left:1.2rem;">${rows}</ul></div>`
           );
         }
 
