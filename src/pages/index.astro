@@ -56,67 +56,99 @@ import { EDITORIAL } from '../i18n/editorial';
     </div>
 
     <div class="cards-grid">
-      <a href="/traducteur" class="portal-card card-featured">
+      <div class="portal-card card-featured">
         <div class="card-tags">
           <span class="card-tag tag-orange">Outil</span>
           <span class="card-tag tag-muted">Accès protégé</span>
         </div>
-        <h3>Traducteur</h3>
-        <p>
-          Traduisez un texte entre le français, l'anglais, le bambara latin et le N'Ko.
-        </p>
-        <span class="card-link">Ouvrir le traducteur →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.traducteur.title.fr}
+          titleBm={EDITORIAL.home.cards.traducteur.title.bm}
+          titleNko={EDITORIAL.home.cards.traducteur.title.nko}
+          fr={EDITORIAL.home.cards.traducteur.body.fr}
+          bm={EDITORIAL.home.cards.traducteur.body.bm}
+          nko={EDITORIAL.home.cards.traducteur.body.nko}
+        />
+        <a href="/traducteur" class="card-link">Ouvrir le traducteur →</a>
+      </div>
 
-      <a href="/demarche" class="portal-card">
+      <div class="portal-card">
         <div class="card-tag tag-blue">Comprendre</div>
-        <h3>La démarche</h3>
-        <p>
-          Pourquoi ce projet existe, comment nous traduisons simplement et comment nous travaillons ensemble.
-        </p>
-        <span class="card-link">Lire la démarche →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.demarche.title.fr}
+          titleBm={EDITORIAL.home.cards.demarche.title.bm}
+          titleNko={EDITORIAL.home.cards.demarche.title.nko}
+          fr={EDITORIAL.home.cards.demarche.body.fr}
+          bm={EDITORIAL.home.cards.demarche.body.bm}
+          nko={EDITORIAL.home.cards.demarche.body.nko}
+        />
+        <a href="/demarche" class="card-link">Lire la démarche →</a>
+      </div>
 
-      <a href="/propositions" class="portal-card">
+      <div class="portal-card">
         <div class="card-tag tag-blue">Règles &amp; Guides</div>
-        <h3>Propositions</h3>
-        <p>
-          Consultez nos propositions de règles pour écrire le bambara avec les tons et en écriture N'Ko.
-        </p>
-        <span class="card-link">Voir les propositions →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.propositions.title.fr}
+          titleBm={EDITORIAL.home.cards.propositions.title.bm}
+          titleNko={EDITORIAL.home.cards.propositions.title.nko}
+          fr={EDITORIAL.home.cards.propositions.body.fr}
+          bm={EDITORIAL.home.cards.propositions.body.bm}
+          nko={EDITORIAL.home.cards.propositions.body.nko}
+        />
+        <a href="/propositions" class="card-link">Voir les propositions →</a>
+      </div>
 
-      <a href="/noms-propres" class="portal-card">
+      <div class="portal-card">
         <div class="card-tag tag-orange">Liste</div>
-        <h3>Noms propres</h3>
-        <p>
-          Cherchez une ville, un lieu ou un nom et copiez son écriture en bambara et en N'Ko.
-        </p>
-        <span class="card-link">Chercher un nom →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.nomsPropres.title.fr}
+          titleBm={EDITORIAL.home.cards.nomsPropres.title.bm}
+          titleNko={EDITORIAL.home.cards.nomsPropres.title.nko}
+          fr={EDITORIAL.home.cards.nomsPropres.body.fr}
+          bm={EDITORIAL.home.cards.nomsPropres.body.bm}
+          nko={EDITORIAL.home.cards.nomsPropres.body.nko}
+        />
+        <a href="/noms-propres" class="card-link">Chercher un nom →</a>
+      </div>
 
-      <a href="/dictionnaire" class="portal-card">
+      <div class="portal-card">
         <div class="card-tag tag-blue">Lexique</div>
-        <h3>Dictionnaire</h3>
-        <p>
-          Rechercher dans le lexique français, bambara latin et N'Ko, ou proposer une nouvelle entrée.
-        </p>
-        <span class="card-link">Ouvrir le dictionnaire →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.dictionnaire.title.fr}
+          titleBm={EDITORIAL.home.cards.dictionnaire.title.bm}
+          titleNko={EDITORIAL.home.cards.dictionnaire.title.nko}
+          fr={EDITORIAL.home.cards.dictionnaire.body.fr}
+          bm={EDITORIAL.home.cards.dictionnaire.body.bm}
+          nko={EDITORIAL.home.cards.dictionnaire.body.nko}
+        />
+        <a href="/dictionnaire" class="card-link">Ouvrir le dictionnaire →</a>
+      </div>
 
-      <a
-        href="https://github.com/malihub-digital/kan"
-        target="_blank"
-        rel="noopener"
-        class="portal-card"
-      >
+      <div class="portal-card">
         <div class="card-tag tag-orange">Open Source</div>
-        <h3>Dépôt GitHub (kan)</h3>
-        <p>
-          Suivez l'avancement du projet, consultez les scripts Python, les normes et proposez vos contributions sur <strong>malihub-digital/kan</strong>.
-        </p>
-        <span class="card-link">Accéder au dépôt →</span>
-      </a>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.home.cards.github.title.fr}
+          titleBm={EDITORIAL.home.cards.github.title.bm}
+          titleNko={EDITORIAL.home.cards.github.title.nko}
+          fr={EDITORIAL.home.cards.github.body.fr}
+          bm={EDITORIAL.home.cards.github.body.bm}
+          nko={EDITORIAL.home.cards.github.body.nko}
+        />
+        <a
+          href="https://github.com/malihub-digital/kan"
+          target="_blank"
+          rel="noopener"
+          class="card-link"
+        >
+          Accéder au dépôt →
+        </a>
+      </div>
     </div>
   </main>
 
@@ -302,7 +334,7 @@ import { EDITORIAL } from '../i18n/editorial';
 
     @media (max-width: 720px) {
       .cards-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -317,6 +349,8 @@ import { EDITORIAL } from '../i18n/editorial';
       color: var(--kan-text);
       box-shadow: 0 4px 14px rgba(15, 23, 58, 0.04);
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .portal-card:hover {

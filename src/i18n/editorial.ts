@@ -31,6 +31,80 @@ export const EDITORIAL = {
       bm: "Án k'à lájɛ fɛ́n mín bɛ́ nìn yɔ́rɔ nìn kɔ́nɔ",
       nko: "ߊ߲ ߞߵߊ߬ ߟߊߖߍ ߝߍ߲ ߡߌ߲ ߓߍ߫ ߣߌ߲߬ ߦߐߙߐ ߣߌ߲߬ ߞߣߐ߫",
     },
+    cards: {
+      traducteur: {
+        title: {
+          fr: "Traducteur",
+          bm: "Báyɛlɛmabaga",
+          nko: "ߓߊߦߍߟߍߡߊߓߊߜߊ",
+        },
+        body: {
+          fr: "Traduisez un texte entre le français, l'anglais, le bambara latin et le N'Ko.",
+          bm: "Áw kà sɛ́bɛn dɔ́ báyɛ̀lɛma fàransikan, àngilɛkan, bàmanankan làtɛn ni Nko cɛ́ lá.",
+          nko: "ߊߥߎ߫ ߞߊ߬ ߛߍߓߍ߲ ߘߐ߫ ߓߊߦߍ߬ߟߍߡߊ ߝߊ߬ߙߊ߲ߛߌߞߊ߲߸ ߊ߲߬ߜߌߟߍߞߊ߲߸ ߓߊ߬ߡߊߣߊ߲ߞߊ߲ ߟߊ߬ߕߍ߲ ߣߌ ߒߞߏ ߗߍ߫ ߟߊ߫.",
+        },
+      },
+      demarche: {
+        title: {
+          fr: "La démarche",
+          bm: "Táabolo",
+          nko: "ߕߊ߯ߓߏߟߏ",
+        },
+        body: {
+          fr: "Pourquoi ce projet existe, comment nous traduisons simplement et comment nous travaillons ensemble.",
+          bm: "Mùn ná nìn báara nìn bɛ́ yèn, án bɛ́ báyɛ̀lɛmali kɛ́ nɔ̀gɔya lá cógo mín ná, àni án bɛ́ jɛ̀ kà báara kɛ́ cógo mín ná.",
+          nko: "ߡߎ߲߬ ߣߊ ߣߌ߲߬ ߓߊ߯ߙߊ ߣߌ߲߬ ߓߍ߫ ߦߋ߲߬߸ ߊ߲ ߓߍ߫ ߓߊߦߍ߬ߟߍߡߊߟߌ ߞߍ ߣߐ߬ߜߐߦߊ ߟߊ߫ ߗߜߏ ߡߌ߲ ߣߊ߸ ߊ߬ ߣߌ߫ ߊ߲ ߓߍ߫ ߖߍ߬ ߞߊ߬ ߓߊ߯ߙߊ ߞߍ ߗߜߏ ߡߌ߲ ߣߊ.",
+        },
+      },
+      propositions: {
+        title: {
+          fr: "Propositions",
+          bm: "Hàkilinaw",
+          nko: "ߤߊ߬ߞߌߟߌߣߊߥߎ߬",
+        },
+        body: {
+          fr: "Consultez nos propositions de règles pour écrire le bambara avec les tons et en écriture N'Ko.",
+          bm: "Áw kà án ká sàriya hàkilinaw lájɛ, bàmanankan sɛ́bɛnni kán ni kánhakɛw yé àni Nko sɛ́bɛnni lá.",
+          nko: "ߊߥߎ߫ ߞߊ߬ ߊ߲ ߞߊ߫ ߛߊ߬ߙߌߦߊ ߤߊ߬ߞߌߟߌߣߊߥߎ߬ ߟߊߖߍ߸ ߓߊ߬ߡߊߣߊ߲ߞߊ߲ ߛߍߓߍ߲ߠߌ ߞߊ߲ ߣߌ ߞߊ߲ߤߊߞߍߥߎ߬ ߦߋ߫ ߊ߬ ߣߌ߫ ߒߞߏ ߛߍߓߍ߲ߠߌ ߟߊ߫.",
+        },
+      },
+      nomsPropres: {
+        title: {
+          fr: "Noms propres",
+          bm: "Tɔ́gɔ kɛrɛnkɛrɛnnenw",
+          nko: "ߕߜߐ ߞߍߙߍ߲ߞߍߙߍ߲ߠߋ߲ߥߎ߬",
+        },
+        body: {
+          fr: "Cherchez une ville, un lieu ou un nom et copiez son écriture en bambara et en N'Ko.",
+          bm: "Áw kà dùgu dɔ́, yɔ́rɔ dɔ́ wàlima tɔ́gɔ dɔ́ ɲíni, k'à sɛ́bɛncogo tà bàmanankan ni Nko lá.",
+          nko: "ߊߥߎ߫ ߞߊ߬ ߘߎ߬ߜߎ ߘߐ߫߸ ߦߐߙߐ ߘߐ߫ ߥߊ߬ߟߌ߬ߡߊ ߕߜߐ ߘߐ߫ ߢߌߣߌ߸ ߞߵߊ߬ ߛߍߓߍ߲ߗߏߜߏ ߕߊ߬ ߓߊ߬ߡߊߣߊ߲ߞߊ߲ ߣߌ ߒߞߏ ߟߊ߫.",
+        },
+      },
+      dictionnaire: {
+        title: {
+          fr: "Dictionnaire",
+          bm: "Dáɲɛgafe",
+          nko: "ߘߊߢߍߜߊߝߋ",
+        },
+        body: {
+          fr: "Rechercher dans le lexique français, bambara latin et N'Ko, ou proposer une nouvelle entrée.",
+          bm: "Áw kà ɲìnini kɛ́ fàransikan, bàmanankan làtɛn ni Nko dáɲɛgafe kɔ́nɔ, wàlima kà dáɲɛ kúra dɔ́ dí.",
+          nko: "ߊߥߎ߫ ߞߊ߬ ߢߌ߬ߣߌߣߌ ߞߍ ߝߊ߬ߙߊ߲ߛߌߞߊ߲߸ ߓߊ߬ߡߊߣߊ߲ߞߊ߲ ߟߊ߬ߕߍ߲ ߣߌ ߒߞߏ ߘߊߢߍߜߊߝߋ ߞߣߐ߫߸ ߥߊ߬ߟߌ߬ߡߊ ߞߊ߬ ߘߊߢߍ ߞߎߙߊ ߘߐ߫ ߘߌ.",
+        },
+      },
+      github: {
+        title: {
+          fr: "Dépôt GitHub (kan)",
+          bm: "GitHub yɔ́rɔ (kan)",
+          nko: "⁦GitHub⁩ ߦߐߙߐ (⁦kan⁩)",
+        },
+        body: {
+          fr: "Suivez l'avancement du projet, consultez les scripts Python, les normes et proposez vos contributions sur malihub-digital/kan.",
+          bm: "Áw kà báara táabolo lájɛ, kà Python màsinaw ni sàriyaw kàlan, àni kà áw ká dɛ̀mɛw dí malihub-digital/kan kàn.",
+          nko: "ߊߥߎ߫ ߞߊ߬ ߓߊ߯ߙߊ ߕߊ߯ߓߏߟߏ ߟߊߖߍ߸ ߞߊ߬ ⁦Python⁩ ߡߊ߬ߛߌߣߊߥߎ߬ ߣߌ ߛߊ߬ߙߌߦߊߥߎ߬ ߞߊ߬ߟߊ߲߸ ߊ߬ ߣߌ߫ ߞߊ߬ ߊߥߎ߫ ߞߊ߫ ߘߍ߬ߡߍߥߎ߬ ߘߌ ⁦malihub-digital/kan⁩ ߞߊ߲߬.",
+        },
+      },
+    },
   },
   demarche: {
     bannerSubtitle: {
