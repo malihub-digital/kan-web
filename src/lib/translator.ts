@@ -14,8 +14,8 @@ export const LANGUAGES: Record<LangCode, { label: string; dir: 'ltr' | 'rtl'; sh
   fr: { label: 'Français', dir: 'ltr', short: 'FR' },
   en: { label: 'Anglais', dir: 'ltr', short: 'EN' },
   'fr-explicit': { label: 'Français explicite', dir: 'ltr', short: 'FR-EXP' },
-  'bm-latn': { label: 'Bambara latin (Profil C)', dir: 'ltr', short: 'BM' },
-  nqo: { label: "N'Ko (Bamanankan Mali)", dir: 'rtl', short: 'ߒߞߏ' },
+  'bm-latn': { label: 'Bambara latin', dir: 'ltr', short: 'BM' },
+  nqo: { label: "N'Ko (Mali)", dir: 'rtl', short: 'ߒߞߏ' },
 };
 
 export interface PipelineStep {
@@ -40,7 +40,7 @@ export interface TranslationResult {
 async function callOpenRouter(systemPrompt: string, userMessage: string): Promise<{ text: string; model: string }> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
-    throw new Error('OPENROUTER_API_KEY manquante dans la configuration serveur.');
+    throw new Error('Le service de traduction est momentanément indisponible.');
   }
   const model = process.env.OPENROUTER_MODEL || 'google/gemini-3.8-flash';
 
@@ -64,13 +64,14 @@ async function callOpenRouter(systemPrompt: string, userMessage: string): Promis
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');
-    throw new Error(`Erreur OpenRouter (${response.status}): ${errText.slice(0, 200)}`);
+    console.error(`[translator] OpenRouter ${response.status}: ${errText.slice(0, 200)}`);
+    throw new Error('Le service de traduction est momentanément indisponible. Veuillez réessayer.');
   }
 
   const data = await response.json();
   const content = data?.choices?.[0]?.message?.content?.trim();
   if (!content) {
-    throw new Error('Réponse vide reçue depuis OpenRouter.');
+    throw new Error("Aucune traduction n'a pu être générée. Veuillez réessayer.");
   }
   return { text: content, model: data?.model || model };
 }
@@ -205,7 +206,7 @@ export async function translateText(
     );
     usedModel = res.model;
     const bmText = res.text;
-    steps.push({ label: 'Traduction en Bambara latin (Profil C)', lang: 'bm-latn', text: bmText, mode: 'llm' });
+    steps.push({ label: 'Traduction en Bambara latin', lang: 'bm-latn', text: bmText, mode: 'llm' });
 
     if (targetLang === 'bm-latn') {
       return {
@@ -223,7 +224,7 @@ export async function translateText(
     // Cible = N'Ko -> transcodage déterministe + vérification
     const nkoText = await latinToNko(bmText);
     const check = await checkNko(nkoText);
-    steps.push({ label: "Transcodage déterministe Latin → N'Ko", lang: 'nqo', text: nkoText, mode: 'deterministic' });
+    steps.push({ label: "Passage direct Latin → N'Ko", lang: 'nqo', text: nkoText, mode: 'deterministic' });
 
     return {
       translation: nkoText,

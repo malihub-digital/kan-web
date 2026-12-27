@@ -645,7 +645,7 @@ const langEntries = Object.entries(LANGUAGES);
         if (data.check) {
           const status = data.check.ok ? '✅ Conforme' : '⚠️ À vérifier';
           parts.push(
-            `<div class="step-card"><div class="step-head"><strong>Vérification N'Ko</strong><span>${status}</span></div><pre style="margin:0;white-space:pre-wrap;font-size:0.85rem;">${escapeHtml(data.check.output)}</pre></div>`
+            `<div class="step-card"><div class="step-head"><strong>Vérification N'Ko</strong><span>${status}</span></div><div style="white-space:pre-wrap;font-size:0.9rem;">${escapeHtml(data.check.output)}</div></div>`
           );
         }
         if (Array.isArray(data.properNouns) && data.properNouns.length > 0) {

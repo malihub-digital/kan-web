@@ -10,15 +10,15 @@ try {
   const md = await readKanFile(activeDoc.file);
   htmlContent = simpleMarkdownToHtml(md);
 } catch {
-  htmlContent = '<p>Document introuvable dans le dépôt <code>kan</code>.</p>';
+  htmlContent = '<p>Ce guide est temporairement indisponible.</p>';
 }
 ---
 
-<Layout title="Normes & Règles">
+<Layout title="Les règles">
   <section class="page-banner">
     <div class="kan-container">
-      <h1>Normes &amp; Règles linguistiques</h1>
-      <p>Spécifications officielles du dépôt <code>malihub-digital/kan</code> pour le Bamanankan latin tonal et le N'Ko Mali.</p>
+      <h1>Les règles d'écriture</h1>
+      <p>Guides de référence pour écrire le bambara du Mali en alphabet latin avec les tons et en écriture N'Ko.</p>
     </div>
   </section>
 
@@ -39,7 +39,6 @@ try {
     <article class="doc-article">
       <div class="doc-meta-bar">
         <span class="doc-badge">{activeDoc.badge}</span>
-        <code>{activeDoc.file}</code>
       </div>
       <div class="md-prose" set:html={htmlContent} />
     </article>

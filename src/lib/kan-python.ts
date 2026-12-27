@@ -30,7 +30,8 @@ async function runPythonScript(scriptName: string, args: string[]): Promise<{ st
 export async function latinToNko(text: string): Promise<string> {
   const res = await runPythonScript('latin_to_nko.py', ['--no-db', text]);
   if (res.exitCode !== 0 && !res.stdout) {
-    throw new Error(`latin_to_nko.py error: ${res.stderr}`);
+    console.error('[kan-python] latin_to_nko error:', res.stderr);
+    throw new Error("Impossible de convertir le texte du bambara latin vers le N'Ko.");
   }
   return res.stdout;
 }
@@ -38,7 +39,8 @@ export async function latinToNko(text: string): Promise<string> {
 export async function nkoToLatin(text: string): Promise<string> {
   const res = await runPythonScript('nko_to_latin.py', [text]);
   if (res.exitCode !== 0 && !res.stdout) {
-    throw new Error(`nko_to_latin.py error: ${res.stderr}`);
+    console.error('[kan-python] nko_to_latin error:', res.stderr);
+    throw new Error("Impossible de convertir le texte du N'Ko vers le bambara latin.");
   }
   return res.stdout;
 }
@@ -48,11 +50,33 @@ export interface CheckResult {
   output: string;
 }
 
+function formatNkoCheckMessage(ok: boolean, rawOutput: string): string {
+  if (ok) {
+    return "Texte conforme aux règles N'Ko du Mali.";
+  }
+  const cleaned = rawOutput
+    .split('\n')
+    .map((line) =>
+      line
+        .replace(/^ERREUR\s*:\s*/i, '• ')
+        .replace(/^AVERTISSEMENT\s*:\s*/i, '• ')
+        .replace(/\bUnicode\s+NFC\b/gi, 'encodage des caractères')
+        .replace(/\bNFC\b/g, 'encodage des caractères')
+        .replace(/\bBiDi\b/gi, "sens d'écriture")
+        .trim()
+    )
+    .filter(Boolean)
+    .join('\n');
+
+  return cleaned || "Certains points sont à vérifier dans le texte N'Ko.";
+}
+
 export async function checkNko(text: string): Promise<CheckResult> {
   const res = await runPythonScript('nko_check.py', [text]);
+  const ok = res.exitCode === 0;
   return {
-    ok: res.exitCode === 0,
-    output: res.stdout || res.stderr || (res.exitCode === 0 ? 'OK' : 'Erreur de vérification'),
+    ok,
+    output: formatNkoCheckMessage(ok, res.stdout || res.stderr || ''),
   };
 }
 
