@@ -1,25 +1,27 @@
 import { defineMiddleware } from 'astro:middleware';
 import { SESSION_COOKIE_NAME, verifySessionToken } from './lib/auth';
 
-const PUBLIC_PATHS = new Set(['/login', '/api/auth/login', '/api/health']);
+function isProtectedPath(pathname: string): boolean {
+  return (
+    pathname === '/traducteur' ||
+    pathname.startsWith('/traducteur/') ||
+    pathname === '/api/translate' ||
+    pathname.startsWith('/api/translate/')
+  );
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
 
-  if (
-    PUBLIC_PATHS.has(pathname) ||
-    pathname.startsWith('/_astro/') ||
-    pathname.startsWith('/favicon')
-  ) {
-    return next();
-  }
-
   const token = context.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = verifySessionToken(token);
+  if (session) {
+    context.locals.user = session;
+  }
 
-  if (!session) {
+  if (isProtectedPath(pathname) && !session) {
     if (pathname.startsWith('/api/')) {
-      return new Response(JSON.stringify({ error: 'Non autorisé' }), {
+      return new Response(JSON.stringify({ error: 'Accès au traducteur protégé par mot de passe.' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' },
       });
@@ -27,6 +29,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect('/login');
   }
 
-  context.locals.user = session;
   return next();
 });

@@ -4,11 +4,11 @@ import { SESSION_COOKIE_NAME, verifySessionToken } from '../lib/auth';
 
 const token = Astro.cookies.get(SESSION_COOKIE_NAME)?.value;
 if (verifySessionToken(token)) {
-  return Astro.redirect('/');
+  return Astro.redirect('/traducteur');
 }
 ---
 
-<Layout title="Connexion" hideNav={true}>
+<Layout title="Accès au Traducteur">
   <main class="login-wrap">
     <div class="login-card">
       <div class="login-hero">
@@ -17,23 +17,11 @@ if (verifySessionToken(token)) {
           <span class="emblem-sep" aria-hidden="true">·</span>
           <span class="emblem-nko font-nko" dir="rtl">ߞߊ߲</span>
         </div>
-        <h1>Portail linguistique privé</h1>
-        <p>Traducteur, Normes, Noms propres &amp; Français explicite</p>
+        <h1>Accès au Traducteur</h1>
+        <p>Le portail documentaire est public ; seul le traducteur IA est protégé par mot de passe.</p>
       </div>
 
       <form id="login-form" class="login-form">
-        <div class="field">
-          <label for="username">Identifiant administrateur</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            value="admin"
-            autocomplete="username"
-            required
-          />
-        </div>
-
         <div class="field">
           <label for="password">Mot de passe</label>
           <input
@@ -50,12 +38,10 @@ if (verifySessionToken(token)) {
         <div id="login-error" class="error-box" hidden role="alert"></div>
 
         <button type="submit" id="login-btn" class="btn-submit">
-          Accéder au portail Kan
+          Ouvrir le Traducteur
         </button>
 
-        <p class="login-foot">
-          Malihub Digital · Design System Mali (DSML)
-        </p>
+        <a href="/" class="back-link">← Retour à l'accueil du portail</a>
       </form>
     </div>
   </main>
@@ -66,7 +52,7 @@ if (verifySessionToken(token)) {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem;
+      padding: 2.5rem 1rem;
     }
 
     .login-card {
@@ -112,18 +98,18 @@ if (verifySessionToken(token)) {
       font-size: 0.92rem;
     }
 
-    .emblem-sep {
+    .emblem-sep,
+    .emblem-nko {
       color: var(--kan-orange-400);
     }
 
     .emblem-nko {
-      color: var(--kan-orange-400);
       font-size: 1.15rem;
       line-height: 1.2;
     }
 
     .login-hero h1 {
-      margin: 0 0 0.35rem;
+      margin: 0 0 0.4rem;
       font-size: 1.45rem;
       font-weight: 700;
       color: #ffffff;
@@ -131,7 +117,8 @@ if (verifySessionToken(token)) {
 
     .login-hero p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
       color: rgba(255, 255, 255, 0.85);
     }
 
@@ -139,7 +126,7 @@ if (verifySessionToken(token)) {
       padding: 1.75rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
 
     .field {
@@ -155,13 +142,12 @@ if (verifySessionToken(token)) {
     }
 
     .field input {
-      padding: 0.75rem 0.9rem;
+      padding: 0.78rem 0.95rem;
       border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 1rem;
       background: var(--kan-surface-soft);
       color: var(--kan-text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .field input:focus {
@@ -181,7 +167,6 @@ if (verifySessionToken(token)) {
     }
 
     .btn-submit {
-      margin-top: 0.35rem;
       background: var(--kan-orange-gradient);
       color: #ffffff;
       border: none;
@@ -191,25 +176,27 @@ if (verifySessionToken(token)) {
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     .btn-submit:hover {
       filter: brightness(1.06);
-      transform: translateY(-1px);
     }
 
     .btn-submit:disabled {
       opacity: 0.65;
       cursor: wait;
-      transform: none;
     }
 
-    .login-foot {
-      margin: 0.25rem 0 0;
+    .back-link {
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--kan-muted);
+      font-size: 0.88rem;
+      color: var(--kan-blue-700);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
     }
   </style>
 
@@ -222,7 +209,7 @@ if (verifySessionToken(token)) {
       e.preventDefault();
       errorBox.hidden = true;
       btn.disabled = true;
-      btn.textContent = 'Connexion…';
+      btn.textContent = 'Vérification…';
 
       const formData = new FormData(form);
       try {
@@ -230,23 +217,22 @@ if (verifySessionToken(token)) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            username: formData.get('username'),
             password: formData.get('password'),
           }),
         });
         const data = await res.json();
         if (res.ok && data.ok) {
-          window.location.href = '/';
+          window.location.href = '/traducteur';
           return;
         }
-        errorBox.textContent = data.error || 'Identifiants invalides.';
+        errorBox.textContent = data.error || 'Mot de passe incorrect.';
         errorBox.hidden = false;
       } catch {
         errorBox.textContent = 'Erreur réseau. Veuillez réessayer.';
         errorBox.hidden = false;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Accéder au portail Kan';
+        btn.textContent = 'Ouvrir le Traducteur';
       }
     });
   </script>

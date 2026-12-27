@@ -19,11 +19,10 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-export function verifyCredentials(username: string, password: string): boolean {
-  const expectedUser = (process.env.ADMIN_USERNAME || 'admin').trim();
+export function verifyPassword(password: string): boolean {
   const expectedPass = process.env.ADMIN_PASSWORD || '';
   if (!expectedPass) return false;
-  return safeEqual(username.trim(), expectedUser) && safeEqual(password, expectedPass);
+  return safeEqual(password, expectedPass);
 }
 
 function signPayload(payloadB64: string): string {

@@ -274,12 +274,13 @@ const navItems = [
             })}
           </nav>
 
-          <div class="portal-user">
-            <span class="portal-user-badge">{user?.username || 'admin'}</span>
-            <button id="portal-logout-btn" class="portal-logout" type="button">
-              Déconnexion
-            </button>
-          </div>
+          {user && (
+            <div class="portal-user">
+              <button id="portal-logout-btn" class="portal-logout" type="button">
+                Verrouiller le traducteur
+              </button>
+            </div>
+          )}
         </div>
       </header>
     )}
