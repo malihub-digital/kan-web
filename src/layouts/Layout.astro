@@ -8,7 +8,6 @@ interface Props {
 
 const { title, hideNav = false } = Astro.props;
 const pathname = Astro.url.pathname;
-const user = Astro.locals.user;
 
 const navItems = [
   { href: '/', label: 'Accueil' },
@@ -151,7 +150,7 @@ const navItems = [
         outline-offset: 2px;
       }
 
-      /* Adaptation DSML native (.ml-header & .ml-flag) */
+      /* Header DSML natif */
       .ml-header {
         background-color: var(--kan-surface) !important;
         border-bottom: 1px solid var(--kan-border) !important;
@@ -160,43 +159,41 @@ const navItems = [
         z-index: 30;
       }
 
+      .ml-header .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 0;
+      }
+
       .ml-header .site-title {
         color: var(--kan-text) !important;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
       }
 
       .ml-header .brand-title {
         color: var(--kan-muted) !important;
       }
 
-      .brand-nko {
-        color: var(--kan-orange-500);
-        font-size: 1.25rem;
-        line-height: 1;
-      }
-
-      .theme-toggle,
-      .portal-logout {
-        display: inline-flex;
+      /* Bouton menu mobile */
+      .mobile-menu-btn {
+        display: none;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.45rem;
         background: var(--kan-surface-soft);
         color: var(--kan-text);
         border: 1px solid var(--kan-border-strong);
-        border-radius: 8px;
-        padding: 0.45rem 0.85rem;
-        font-size: 0.84rem;
+        border-radius: 9px;
+        padding: 0.5rem 0.85rem;
+        min-height: 42px;
+        font-size: 0.9rem;
         font-weight: 600;
         cursor: pointer;
-        transition: border-color 0.15s ease, background 0.15s ease;
       }
 
-      .theme-toggle:hover,
-      .portal-logout:hover {
-        border-color: var(--kan-orange-500);
-        background: var(--kan-orange-50);
+      .mobile-menu-btn:hover {
+        border-color: var(--kan-blue-700);
+        background: var(--kan-blue-50);
       }
 
       .ml-nav-wrap {
@@ -208,14 +205,7 @@ const navItems = [
         display: flex;
         align-items: center;
         gap: 0.25rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
         padding: 0.45rem 0;
-      }
-
-      .ml-nav-list::-webkit-scrollbar {
-        display: none;
       }
 
       .ml-nav-item {
@@ -223,33 +213,13 @@ const navItems = [
         text-decoration: none;
         font-size: 0.9rem;
         font-weight: 600;
-        padding: 0.55rem 0.9rem;
+        padding: 0.52rem 0.9rem;
         min-height: 40px;
         display: inline-flex;
         align-items: center;
         border-radius: 8px;
         white-space: nowrap;
-        flex-shrink: 0;
         transition: color 0.15s ease, background 0.15s ease;
-      }
-
-      @media (max-width: 640px) {
-        .ml-header .header-top {
-          gap: 0.75rem;
-          padding: 0.75rem 0;
-        }
-        .ml-header .site-title {
-          font-size: 18px !important;
-        }
-        .theme-toggle,
-        .portal-logout {
-          padding: 0.4rem 0.65rem;
-          font-size: 0.8rem;
-        }
-        .ml-nav-item {
-          font-size: 0.86rem;
-          padding: 0.5rem 0.75rem;
-        }
       }
 
       .ml-nav-item:hover {
@@ -263,7 +233,35 @@ const navItems = [
         box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
       }
 
-      /* Footer DSML natif (.ml-footer) */
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+
+        .ml-nav-wrap {
+          display: none;
+        }
+
+        .ml-nav-wrap.open {
+          display: block;
+        }
+
+        .ml-nav-list {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.3rem;
+          padding: 0.75rem 0 0.9rem;
+        }
+
+        .ml-nav-item {
+          width: 100%;
+          min-height: 44px;
+          padding: 0.65rem 0.9rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      /* Footer DSML natif */
       .ml-footer {
         margin-top: auto;
         background-color: var(--kan-surface) !important;
@@ -284,13 +282,6 @@ const navItems = [
           grid-template-columns: 1fr;
           gap: 1.5rem;
         }
-      }
-
-      .footer-brand-row {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 0.75rem;
       }
 
       .footer-col-title {
@@ -331,10 +322,31 @@ const navItems = [
         border-top: 1px solid var(--kan-border);
         padding: 1rem 0;
         display: flex;
+        align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.75rem;
         font-size: 0.82rem;
+      }
+
+      .footer-theme-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: transparent;
+        color: var(--kan-muted);
+        border: 1px solid var(--kan-border);
+        border-radius: 999px;
+        padding: 0.3rem 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .footer-theme-btn:hover {
+        color: var(--kan-text);
+        border-color: var(--kan-border-strong);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -364,22 +376,20 @@ const navItems = [
               </div>
             </a>
 
-            <div class="header-actions">
-              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer de thème">
-                <span id="theme-icon" aria-hidden="true">☾</span>
-                <span id="theme-label">Sombre</span>
-              </button>
-
-              {user && (
-                <button id="portal-logout-btn" class="portal-logout" type="button">
-                  Verrouiller
-                </button>
-              )}
-            </div>
+            <button
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="main-nav"
+            >
+              <span id="mobile-menu-icon" aria-hidden="true">☰</span>
+              <span>Menu</span>
+            </button>
           </div>
         </div>
 
-        <nav class="ml-nav-wrap" aria-label="Navigation principale">
+        <nav id="main-nav" class="ml-nav-wrap" aria-label="Navigation principale">
           <div class="kan-container ml-nav-list">
             {navItems.map((item) => {
               const isActive =
@@ -443,14 +453,27 @@ const navItems = [
           </div>
 
           <div class="footer-bottom">
-            <span>© Malihub Digital — Ressources libres</span>
-            <span>Design System Mali (DSML)</span>
+            <span>© Malihub Digital — Ressources libres · Design System Mali</span>
+            <button id="theme-toggle" class="footer-theme-btn" type="button" aria-label="Changer d'apparence">
+              <span id="theme-icon" aria-hidden="true">☾</span>
+              <span id="theme-label">Thème sombre</span>
+            </button>
           </div>
         </div>
       </footer>
     )}
 
     <script>
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const mainNav = document.getElementById('main-nav');
+
+      menuBtn?.addEventListener('click', () => {
+        const isOpen = mainNav?.classList.toggle('open') ?? false;
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (menuIcon) menuIcon.textContent = isOpen ? '✕' : '☰';
+      });
+
       const toggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
       const themeLabel = document.getElementById('theme-label');
@@ -458,7 +481,7 @@ const navItems = [
       function updateThemeBtn() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
-        if (themeLabel) themeLabel.textContent = isDark ? 'Clair' : 'Sombre';
+        if (themeLabel) themeLabel.textContent = isDark ? 'Thème clair' : 'Thème sombre';
       }
 
       toggleBtn?.addEventListener('click', () => {
@@ -472,12 +495,6 @@ const navItems = [
       });
 
       updateThemeBtn();
-
-      const logoutBtn = document.getElementById('portal-logout-btn');
-      logoutBtn?.addEventListener('click', async () => {
-        await fetch('/api/auth/logout', { method: 'POST' });
-        window.location.href = '/';
-      });
     </script>
   </body>
 </html>
