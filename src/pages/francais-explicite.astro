@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { readKanFile, simpleMarkdownToHtml } from '../lib/kan-docs';
+
+let htmlContent = '';
+try {
+  const md = await readKanFile('prompts/francais-facile-bambara-nko.md');
+  htmlContent = simpleMarkdownToHtml(md);
+} catch {
+  htmlContent = '<p>Guide introuvable.</p>';
+}
+---
+
+<Layout title="Français explicite">
+  <section class="page-banner">
+    <div class="kan-container banner-row">
+      <div>
+        <h1>Méthode « Français explicite »</h1>
+        <p>Couche de pré-édition qui déplie le français dense ou administratif avant la traduction en Bamanankan &amp; N'Ko.</p>
+      </div>
+      <a href="/traducteur" class="btn-orange">Tester dans le Traducteur</a>
+    </div>
+  </section>
+
+  <main class="kan-container fe-main">
+    <article class="doc-article">
+      <div class="md-prose" set:html={htmlContent} />
+    </article>
+  </main>
+
+  <style>
+    .page-banner {
+      background: var(--kan-hero-gradient);
+      color: #ffffff;
+      padding: 2rem 0 2.2rem;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.96rem;
+    }
+
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      background: var(--kan-orange-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+    }
+
+    .fe-main {
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+    }
+
+    .doc-article {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.85rem 2.1rem;
+      box-shadow: var(--kan-shadow);
+    }
+
+    .md-prose :global(h1) {
+      font-size: 1.6rem;
+      color: var(--kan-blue-950);
+      margin-top: 0;
+    }
+
+    .md-prose :global(h2) {
+      font-size: 1.25rem;
+      color: var(--kan-blue-800);
+      margin-top: 1.6rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--kan-border);
+    }
+
+    .md-prose :global(h3) {
+      font-size: 1.06rem;
+      color: var(--kan-orange-600);
+    }
+
+    .md-prose :global(p),
+    .md-prose :global(li) {
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .md-prose :global(blockquote) {
+      margin: 1rem 0;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--kan-orange-500);
+      background: var(--kan-orange-50);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .md-prose :global(code) {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-800);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+  </style>
+</Layout>

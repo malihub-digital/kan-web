@@ -1,0 +1,239 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { KAN_DOCS, readKanFile, simpleMarkdownToHtml } from '../lib/kan-docs';
+
+const requestedSlug = Astro.url.searchParams.get('doc') || KAN_DOCS[0].slug;
+const activeDoc = KAN_DOCS.find((d) => d.slug === requestedSlug) || KAN_DOCS[0];
+
+let htmlContent = '';
+try {
+  const md = await readKanFile(activeDoc.file);
+  htmlContent = simpleMarkdownToHtml(md);
+} catch {
+  htmlContent = '<p>Document introuvable dans le dépôt <code>kan</code>.</p>';
+}
+---
+
+<Layout title="Normes & Règles">
+  <section class="page-banner">
+    <div class="kan-container">
+      <h1>Normes &amp; Règles linguistiques</h1>
+      <p>Spécifications officielles du dépôt <code>malihub-digital/kan</code> pour le Bamanankan latin tonal et le N'Ko Mali.</p>
+    </div>
+  </section>
+
+  <main class="kan-container docs-layout">
+    <aside class="docs-sidebar" aria-label="Liste des normes">
+      {KAN_DOCS.map((doc) => (
+        <a
+          href={`/regles?doc=${doc.slug}`}
+          class:list={['doc-nav-item', { active: doc.slug === activeDoc.slug }]}
+        >
+          <span class="doc-badge">{doc.badge}</span>
+          <strong>{doc.title}</strong>
+          <span class="doc-summary">{doc.summary}</span>
+        </a>
+      ))}
+    </aside>
+
+    <article class="doc-article">
+      <div class="doc-meta-bar">
+        <span class="doc-badge">{activeDoc.badge}</span>
+        <code>{activeDoc.file}</code>
+      </div>
+      <div class="md-prose" set:html={htmlContent} />
+    </article>
+  </main>
+
+  <style>
+    .page-banner {
+      background: var(--kan-hero-gradient);
+      color: #ffffff;
+      padding: 2rem 0 2.2rem;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.96rem;
+    }
+
+    .page-banner code {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      color: #fed7aa;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .docs-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .doc-nav-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      text-decoration: none;
+      color: var(--kan-text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .doc-nav-item:hover {
+      border-color: var(--kan-blue-700);
+    }
+
+    .doc-nav-item.active {
+      border-color: var(--kan-orange-500);
+      background: var(--kan-orange-50);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.1);
+    }
+
+    .doc-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-700);
+    }
+
+    .doc-nav-item.active .doc-badge {
+      background: var(--kan-orange-500);
+      color: #ffffff;
+    }
+
+    .doc-summary {
+      font-size: 0.82rem;
+      color: var(--kan-muted);
+      line-height: 1.45;
+    }
+
+    .doc-article {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--kan-shadow);
+      min-width: 0;
+    }
+
+    .doc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--kan-border);
+      font-size: 0.84rem;
+      color: var(--kan-muted);
+    }
+
+    .md-prose :global(h1) {
+      font-size: 1.65rem;
+      color: var(--kan-blue-950);
+      margin-top: 0;
+    }
+
+    .md-prose :global(h2) {
+      font-size: 1.28rem;
+      color: var(--kan-blue-800);
+      margin-top: 1.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--kan-border);
+    }
+
+    .md-prose :global(h3) {
+      font-size: 1.08rem;
+      color: var(--kan-orange-600);
+      margin-top: 1.3rem;
+    }
+
+    .md-prose :global(p),
+    .md-prose :global(li) {
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .md-prose :global(blockquote) {
+      margin: 1rem 0;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--kan-orange-500);
+      background: var(--kan-orange-50);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .md-prose :global(code) {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-800);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .md-prose :global(pre) {
+      background: var(--kan-blue-950);
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .md-prose :global(pre code) {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .md-prose :global(.md-table-wrap) {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .md-prose :global(table) {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .md-prose :global(th),
+    .md-prose :global(td) {
+      border: 1px solid var(--kan-border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    .md-prose :global(th) {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-900);
+      font-weight: 700;
+    }
+  </style>
+</Layout>

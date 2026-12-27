@@ -1,862 +1,314 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { LANGUAGES } from '../lib/translator';
+import { loadProperNouns } from '../lib/kan-python';
+import { KAN_DOCS } from '../lib/kan-docs';
 
-const user = Astro.locals.user;
-const langEntries = Object.entries(LANGUAGES);
+const properNouns = await loadProperNouns();
 ---
 
-<Layout title="Traducteur Kan">
-  <header class="hero-header">
-    <div class="kan-container hero-inner">
-      <div class="brand-block">
-        <div class="brand-title-row">
-          <span class="logo-latin">KAN</span>
-          <span class="logo-dot" aria-hidden="true">·</span>
-          <span class="logo-nko font-nko" dir="rtl">ߞߊ߲</span>
-          <span class="env-pill">Bac à sable privé</span>
-        </div>
-        <p class="brand-subtitle">
-          Traducteur Bamanankan tonal (Profil C), N'Ko Mali &amp; Français explicite
+<Layout title="Portail Kan">
+  <section class="hero">
+    <div class="kan-container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Portail linguistique · Malihub Digital</span>
+        <h1>
+          Outils et normes pour le <span class="accent-orange">Bamanankan</span> &amp; le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span>
+        </h1>
+        <p class="hero-lead">
+          Kan rassemble un traducteur hybride déterministe + IA, les normes d'écriture tonale et N'Ko du Mali,
+          la méthode <strong>Français explicite</strong> et un référentiel de <strong>{properNouns.length} noms propres</strong> attestés.
         </p>
+        <div class="hero-cta">
+          <a href="/traducteur" class="btn-orange">Ouvrir le Traducteur</a>
+          <a href="/regles" class="btn-outline-light">Lire les Normes &amp; Règles</a>
+        </div>
       </div>
 
-      <div class="hero-actions">
-        <span class="user-badge">{user?.username || 'admin'}</span>
-        <button id="logout-btn" class="btn-logout" type="button">Déconnexion</button>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Langues &amp; registres (FR, EN, FR explicite, BM, N'Ko)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{properNouns.length}</span>
+          <span class="stat-label">Noms propres attestés en Latin tonal &amp; N'Ko</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{KAN_DOCS.length}</span>
+          <span class="stat-label">Guides de référence &amp; normes linguistiques</span>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="kan-container main-content">
-    <section class="translator-shell" aria-label="Traducteur Kan">
-      <!-- Barre de sélection des langues (Pilules desktop + Select mobile) -->
-      <div class="lang-bar">
-        <div class="lang-group">
-          <div class="lang-pills" id="source-pills" role="tablist" aria-label="Langue source">
-            {langEntries.map(([code, info]) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={['lang-pill', { active: code === 'fr' }]}
-                data-lang={code}
-                aria-selected={code === 'fr' ? 'true' : 'false'}
-              >
-                {info.label}
-              </button>
-            ))}
-          </div>
-          <label for="source-lang" class="sr-only">Langue source</label>
-          <select id="source-lang" class="lang-select-mobile">
-            {langEntries.map(([code, info]) => (
-              <option value={code} selected={code === 'fr'}>
-                {info.label}
-              </option>
-            ))}
-          </select>
-        </div>
+  <main class="kan-container portal-main">
+    <div class="section-head">
+      <h2>Explorer le portail</h2>
+      <p>Accédez aux outils, normes et données issus du dépôt public <code>malihub-digital/kan</code>.</p>
+    </div>
 
-        <button
-          id="swap-btn"
-          class="swap-btn"
-          type="button"
-          title="Inverser les langues"
-          aria-label="Inverser les langues"
-        >
-          ⇄
-        </button>
+    <div class="cards-grid">
+      <a href="/traducteur" class="portal-card card-featured">
+        <div class="card-tag tag-orange">Outil interactif</div>
+        <h3>Traducteur</h3>
+        <p>
+          Traduisez entre Français, Anglais, Français explicite, Bambara latin (Profil C) et N'Ko Mali,
+          avec transcodage déterministe et vérification <code>nko_check.py</code>.
+        </p>
+        <span class="card-link">Accéder au traducteur →</span>
+      </a>
 
-        <div class="lang-group">
-          <div class="lang-pills" id="target-pills" role="tablist" aria-label="Langue cible">
-            {langEntries.map(([code, info]) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={['lang-pill', { active: code === 'nqo' }]}
-                data-lang={code}
-                aria-selected={code === 'nqo' ? 'true' : 'false'}
-              >
-                {info.label}
-              </button>
-            ))}
-          </div>
-          <label for="target-lang" class="sr-only">Langue cible</label>
-          <select id="target-lang" class="lang-select-mobile">
-            {langEntries.map(([code, info]) => (
-              <option value={code} selected={code === 'nqo'}>
-                {info.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      <a href="/regles" class="portal-card">
+        <div class="card-tag tag-blue">Documentation</div>
+        <h3>Normes &amp; Règles</h3>
+        <p>
+          Consultez les spécifications officielles : Bamanankan en N'Ko (Standard Mali), orthographe tonale
+          Profil C et règles d'écriture des noms propres.
+        </p>
+        <span class="card-link">Lire les normes →</span>
+      </a>
 
-      <!-- Double panneau -->
-      <div class="panes">
-        <div class="pane pane-source">
-          <textarea
-            id="source-text"
-            class="pane-textarea"
-            placeholder="Saisissez ou collez votre texte ici… (Ctrl+Entrée pour traduire)"
-            maxlength="4000"
-            rows="7"
-          ></textarea>
-          <div class="pane-footer">
-            <span id="char-count" class="muted-text">0 / 4000</span>
-            <div class="pane-tools">
-              <button id="clear-btn" class="btn-subtle" type="button">Effacer</button>
-              <button id="translate-btn" class="btn-primary" type="button">
-                Traduire
-              </button>
-            </div>
-          </div>
-        </div>
+      <a href="/noms-propres" class="portal-card">
+        <div class="card-tag tag-blue">Référentiel</div>
+        <h3>Noms propres</h3>
+        <p>
+          Recherchez et copiez les {properNouns.length} noms propres (lieux, institutions, personnalités)
+          avec leurs équivalents en Bambara latin tonal et en N'Ko.
+        </p>
+        <span class="card-link">Parcourir la table →</span>
+      </a>
 
-        <div class="pane pane-target">
-          <div id="target-output" class="pane-output" aria-live="polite">
-            <span class="placeholder-text">La traduction apparaîtra ici…</span>
-          </div>
-          <div class="pane-footer">
-            <span id="meta-info" class="muted-text"></span>
-            <div class="pane-tools">
-              <button id="copy-btn" class="btn-subtle" type="button" disabled>
-                Copier
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Options & exemples rapides -->
-      <div class="options-bar">
-        <label class="checkbox-label">
-          <input id="pivot-toggle" type="checkbox" checked />
-          <span>Passer par le <strong>Français explicite</strong> avant le Bambara / N'Ko</span>
-        </label>
-
-        <div class="examples">
-          <span class="muted-text">Essayer :</span>
-          <button
-            type="button"
-            class="chip"
-            data-src="fr"
-            data-tgt="nqo"
-            data-text="Les candidats doivent déposer leur dossier complet à Bamako avant le vendredi 15 mai."
-          >
-            Administratif (FR → N'Ko)
-          </button>
-          <button
-            type="button"
-            class="chip"
-            data-src="bm-latn"
-            data-tgt="nqo"
-            data-text="Áw ní sɔ̀gɔma, ń bɛ́ táa Bàmakɔ́ bí."
-          >
-            Déterministe (BM → N'Ko)
-          </button>
-          <button
-            type="button"
-            class="chip"
-            data-src="en"
-            data-tgt="bm-latn"
-            data-text="Welcome to Bamako. This public service is free for all citizens."
-          >
-            Anglais → Bambara
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div id="error-banner" class="error-banner" hidden role="alert"></div>
-
-    <details id="details-panel" class="details-panel" hidden>
-      <summary>Détails du pipeline &amp; vérification linguistique</summary>
-      <div id="details-body" class="details-body"></div>
-    </details>
+      <a href="/francais-explicite" class="portal-card">
+        <div class="card-tag tag-orange">Méthode</div>
+        <h3>Français explicite</h3>
+        <p>
+          Découvrez les règles de pré-édition qui déplient les phrases administratives et abstraites
+          avant leur traduction naturelle en bambara et en N'Ko.
+        </p>
+        <span class="card-link">Découvrir la méthode →</span>
+      </a>
+    </div>
   </main>
 
-  <footer class="footer">
-    <div class="kan-container footer-inner">
-      <span>
-        Kan · Outils linguistiques Bamanankan &amp; N'Ko —
-        <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener">malihub-digital/kan</a>
-      </span>
-      <span>Design System Mali (DSML) · Malihub Digital</span>
-    </div>
-  </footer>
-
   <style>
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-    }
-
-    .hero-header {
+    .hero {
       background: var(--kan-hero-gradient);
       color: #ffffff;
-      padding: 1.4rem 0 2.6rem;
-      position: relative;
+      padding: 3rem 0 3.5rem;
     }
 
-    .hero-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .logo-latin {
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: 0.08em;
-    }
-
-    .logo-dot {
-      color: var(--kan-gold);
-      font-weight: 700;
-    }
-
-    .logo-nko {
-      color: var(--kan-gold);
-      font-size: 1.45rem;
-      line-height: 1.1;
-    }
-
-    .env-pill {
-      background: rgba(245, 197, 24, 0.16);
-      color: #fef08a;
-      border: 1px solid rgba(245, 197, 24, 0.4);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .brand-subtitle {
-      margin: 0.35rem 0 0;
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.84);
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .user-badge {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.12);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    .btn-logout {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-logout:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .main-content {
-      flex: 1;
-      margin-top: -1.55rem;
-      padding-bottom: 2.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .translator-shell {
-      background: var(--kan-surface);
-      border: 1px solid var(--kan-border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--kan-shadow);
-    }
-
-    .lang-bar {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1.45fr 0.9fr;
+      gap: 2.25rem;
       align-items: center;
-      border-bottom: 1px solid var(--kan-border);
-      background: var(--kan-surface-warm);
-      padding: 0.65rem 0.9rem;
-      gap: 0.75rem;
     }
 
-    .lang-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .lang-pill {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--kan-muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.45rem 0.75rem;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .lang-pill:hover {
-      background: var(--kan-gold-soft);
-      color: var(--kan-text);
-    }
-
-    .lang-pill.active {
-      background: var(--kan-green-soft);
-      color: var(--kan-green-dark);
-      border-color: rgba(10, 100, 40, 0.22);
-    }
-
-    .lang-select-mobile {
-      display: none;
-      width: 100%;
-      padding: 0.6rem 0.75rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: 1px solid var(--kan-border-strong);
-      border-radius: 9px;
-      background: #ffffff;
-      color: var(--kan-text);
-    }
-
-    @media (max-width: 960px) {
-      .lang-pills {
-        display: none;
-      }
-      .lang-select-mobile {
-        display: block;
-      }
-    }
-
-    .swap-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid var(--kan-border-strong);
-      background: #ffffff;
-      color: var(--kan-green-dark);
-      font-size: 1.15rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .swap-btn:hover {
-      background: var(--kan-green-soft);
-      border-color: var(--kan-green);
-      transform: rotate(180deg);
-    }
-
-    .panes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 290px;
-    }
-
-    @media (max-width: 768px) {
-      .panes {
+    @media (max-width: 860px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
-      .pane-source {
-        border-right: none !important;
-        border-bottom: 1px solid var(--kan-border);
-      }
     }
 
-    .pane {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fed7aa;
+      border: 1px solid rgba(249, 115, 22, 0.42);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
-    .pane-source {
-      border-right: 1px solid var(--kan-border);
-    }
-
-    .pane-target {
-      background: linear-gradient(180deg, #fdfcf9 0%, #faf6ec 100%);
-    }
-
-    .pane-textarea {
-      width: 100%;
-      flex: 1;
-      border: none;
-      resize: none;
-      padding: 1.35rem;
-      font-size: 1.15rem;
-      line-height: 1.68;
-      font-family: inherit;
-      background: transparent;
-      color: var(--kan-text);
-      outline: none;
-    }
-
-    .pane-output {
-      flex: 1;
-      padding: 1.35rem;
-      font-size: 1.15rem;
-      line-height: 1.68;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .placeholder-text {
-      color: #a8a29e;
-    }
-
-    .pane-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1.1rem;
-      border-top: 1px solid var(--kan-border);
-      gap: 0.75rem;
-    }
-
-    .pane-tools {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .muted-text {
-      font-size: 0.84rem;
-      color: var(--kan-muted);
-    }
-
-    .btn-primary {
-      background: var(--kan-btn-gradient);
+    .hero-copy h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.2;
       color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 0.6rem 1.3rem;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(8, 80, 32, 0.2);
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .btn-primary:hover {
+    .accent-orange {
+      color: var(--kan-orange-400);
+    }
+
+    .hero-lead {
+      margin: 0 0 1.6rem;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 60ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      background: var(--kan-orange-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-orange:hover {
       filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: wait;
-      transform: none;
-    }
-
-    .btn-subtle {
-      background: #ffffff;
-      border: 1px solid var(--kan-border-strong);
-      color: var(--kan-text);
-      border-radius: 9px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-subtle:hover:not(:disabled) {
-      background: var(--kan-gold-soft);
-      border-color: var(--kan-ocre);
-    }
-
-    .btn-subtle:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .options-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding: 0.9rem 1.15rem;
-      border-top: 1px solid var(--kan-border);
-      background: var(--kan-surface-warm);
-    }
-
-    .checkbox-label {
+    .btn-outline-light {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .checkbox-label input {
-      accent-color: var(--kan-green);
-      width: 16px;
-      height: 16px;
-    }
-
-    .examples {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .chip {
-      background: #ffffff;
-      border: 1px solid var(--kan-border-strong);
-      border-radius: 999px;
-      padding: 0.32rem 0.8rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      color: var(--kan-text);
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--kan-green);
-      background: var(--kan-green-soft);
-      color: var(--kan-green-dark);
-    }
-
-    .error-banner {
-      margin-top: 1rem;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
-      font-size: 0.92rem;
-    }
-
-    .details-panel {
-      margin-top: 1.25rem;
-      background: var(--kan-surface);
-      border: 1px solid var(--kan-border);
-      border-radius: 14px;
-      padding: 0.95rem 1.2rem;
-    }
-
-    .details-panel summary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-decoration: none;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 0.94rem;
-      color: var(--kan-green-dark);
+      padding: 0.78rem 1.25rem;
+      border-radius: 10px;
+      transition: background 0.15s ease;
     }
 
-    .details-body {
-      margin-top: 1rem;
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-stats {
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
     }
 
-    .step-card {
-      border: 1px solid var(--kan-border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      background: var(--kan-surface-warm);
-    }
-
-    .step-head {
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
+      gap: 1rem;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--kan-orange-400);
+      min-width: 3.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.4;
+    }
+
+    .portal-main {
+      padding-top: 2.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.5rem;
+      color: var(--kan-blue-950);
+    }
+
+    .section-head p {
+      margin: 0;
       color: var(--kan-muted);
-      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
     }
 
-    .badge-det {
-      background: var(--kan-green-soft);
-      color: var(--kan-green-dark);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      font-weight: 600;
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
     }
 
-    .badge-llm {
-      background: var(--ml-color-indigo-50, #eef2ff);
-      color: var(--kan-indigo);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      font-weight: 600;
+    @media (max-width: 720px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .footer {
-      border-top: 1px solid var(--kan-border);
-      background: var(--kan-surface);
-      padding: 1.05rem 0;
-      font-size: 0.84rem;
-      color: var(--kan-muted);
-    }
-
-    .footer-inner {
+    .portal-card {
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .footer a {
-      color: var(--kan-green);
-      font-weight: 600;
+      flex-direction: column;
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.5rem;
       text-decoration: none;
+      color: var(--kan-text);
+      box-shadow: 0 4px 14px rgba(15, 23, 58, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .footer a:hover {
-      text-decoration: underline;
+    .portal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--kan-blue-700);
+      box-shadow: var(--kan-shadow);
+    }
+
+    .card-featured {
+      border-top: 4px solid var(--kan-orange-500);
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag-orange {
+      background: var(--kan-orange-50);
+      color: var(--kan-orange-600);
+      border: 1px solid var(--kan-orange-100);
+    }
+
+    .tag-blue {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-700);
+      border: 1px solid var(--kan-blue-100);
+    }
+
+    .portal-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.22rem;
+      color: var(--kan-blue-950);
+    }
+
+    .portal-card p {
+      margin: 0 0 1.15rem;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--kan-muted);
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--kan-orange-600);
     }
   </style>
-
-  <script>
-    const sourceLangEl = document.getElementById('source-lang') as HTMLSelectElement;
-    const targetLangEl = document.getElementById('target-lang') as HTMLSelectElement;
-    const sourcePills = document.querySelectorAll<HTMLButtonElement>('#source-pills .lang-pill');
-    const targetPills = document.querySelectorAll<HTMLButtonElement>('#target-pills .lang-pill');
-    const sourceTextEl = document.getElementById('source-text') as HTMLTextAreaElement;
-    const targetOutputEl = document.getElementById('target-output') as HTMLDivElement;
-    const charCountEl = document.getElementById('char-count') as HTMLSpanElement;
-    const metaInfoEl = document.getElementById('meta-info') as HTMLSpanElement;
-    const translateBtn = document.getElementById('translate-btn') as HTMLButtonElement;
-    const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
-    const copyBtn = document.getElementById('copy-btn') as HTMLButtonElement;
-    const swapBtn = document.getElementById('swap-btn') as HTMLButtonElement;
-    const pivotToggle = document.getElementById('pivot-toggle') as HTMLInputElement;
-    const errorBanner = document.getElementById('error-banner') as HTMLDivElement;
-    const detailsPanel = document.getElementById('details-panel') as HTMLDetailsElement;
-    const detailsBody = document.getElementById('details-body') as HTMLDivElement;
-    const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
-
-    let lastTranslation = '';
-
-    function syncLangUI() {
-      const src = sourceLangEl.value;
-      const tgt = targetLangEl.value;
-      sourcePills.forEach((p) => {
-        const active = p.dataset.lang === src;
-        p.classList.toggle('active', active);
-        p.setAttribute('aria-selected', String(active));
-      });
-      targetPills.forEach((p) => {
-        const active = p.dataset.lang === tgt;
-        p.classList.toggle('active', active);
-        p.setAttribute('aria-selected', String(active));
-      });
-      const isSrcNko = src === 'nqo';
-      const isTgtNko = tgt === 'nqo';
-      sourceTextEl.dir = isSrcNko ? 'rtl' : 'ltr';
-      sourceTextEl.classList.toggle('font-nko', isSrcNko);
-      targetOutputEl.dir = isTgtNko ? 'rtl' : 'ltr';
-      targetOutputEl.classList.toggle('font-nko', isTgtNko);
-    }
-
-    sourcePills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        sourceLangEl.value = pill.dataset.lang || 'fr';
-        syncLangUI();
-      });
-    });
-
-    targetPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        targetLangEl.value = pill.dataset.lang || 'nqo';
-        syncLangUI();
-      });
-    });
-
-    function escapeHtml(str: string): string {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    async function runTranslate() {
-      const text = sourceTextEl.value.trim();
-      if (!text) return;
-
-      errorBanner.hidden = true;
-      translateBtn.disabled = true;
-      translateBtn.textContent = 'Traduction…';
-      targetOutputEl.innerHTML = '<span class="placeholder-text">Traduction en cours…</span>';
-
-      try {
-        const res = await fetch('/api/translate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text,
-            sourceLang: sourceLangEl.value,
-            targetLang: targetLangEl.value,
-            useExplicitPivot: pivotToggle.checked,
-          }),
-        });
-
-        if (res.status === 401) {
-          window.location.href = '/login';
-          return;
-        }
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Erreur lors de la traduction.');
-        }
-
-        lastTranslation = data.translation || '';
-        targetOutputEl.textContent = lastTranslation;
-        copyBtn.disabled = !lastTranslation;
-
-        const modeLabel =
-          data.mode === 'deterministic'
-            ? 'Déterministe (0 coût IA)'
-            : data.mode === 'hybrid'
-              ? `Hybride (${data.model || 'LLM'} + Python)`
-              : `IA (${data.model || 'LLM'})`;
-        metaInfoEl.textContent = `${modeLabel} · ${data.durationMs} ms`;
-
-        const parts: string[] = [];
-        if (Array.isArray(data.steps) && data.steps.length > 0) {
-          for (const step of data.steps) {
-            const badge =
-              step.mode === 'deterministic'
-                ? '<span class="badge-det">Déterministe</span>'
-                : '<span class="badge-llm">IA</span>';
-            const dir = step.lang === 'nqo' ? 'dir="rtl" class="font-nko"' : 'dir="ltr"';
-            parts.push(
-              `<div class="step-card"><div class="step-head"><strong>${escapeHtml(step.label)}</strong>${badge}</div><div ${dir}>${escapeHtml(step.text)}</div></div>`
-            );
-          }
-        }
-        if (data.check) {
-          const status = data.check.ok ? '✅ Conforme' : '⚠️ Points d’attention';
-          parts.push(
-            `<div class="step-card"><div class="step-head"><strong>Vérification nko_check.py</strong><span>${status}</span></div><pre style="margin:0;white-space:pre-wrap;font-size:0.85rem;">${escapeHtml(data.check.output)}</pre></div>`
-          );
-        }
-        if (Array.isArray(data.properNouns) && data.properNouns.length > 0) {
-          const rows = data.properNouns
-            .map(
-              (n: any) =>
-                `<li><strong>${escapeHtml(n.french)}</strong> → ${escapeHtml(n.bambara)} · <span dir="rtl" class="font-nko" style="font-size:1.05rem;">${escapeHtml(n.nko)}</span></li>`
-            )
-            .join('');
-          parts.push(
-            `<div class="step-card"><div class="step-head"><strong>Noms propres reconnus (noms_propres.tsv)</strong></div><ul style="margin:0;padding-left:1.2rem;">${rows}</ul></div>`
-          );
-        }
-
-        if (parts.length > 0) {
-          detailsBody.innerHTML = parts.join('');
-          detailsPanel.hidden = false;
-        } else {
-          detailsPanel.hidden = true;
-        }
-      } catch (err: any) {
-        targetOutputEl.innerHTML = '<span class="placeholder-text">La traduction apparaîtra ici…</span>';
-        errorBanner.textContent = err?.message || 'Erreur inconnue.';
-        errorBanner.hidden = false;
-      } finally {
-        translateBtn.disabled = false;
-        translateBtn.textContent = 'Traduire';
-      }
-    }
-
-    sourceLangEl.addEventListener('change', syncLangUI);
-    targetLangEl.addEventListener('change', syncLangUI);
-
-    sourceTextEl.addEventListener('input', () => {
-      charCountEl.textContent = `${sourceTextEl.value.length} / 4000`;
-    });
-
-    sourceTextEl.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        runTranslate();
-      }
-    });
-
-    translateBtn.addEventListener('click', runTranslate);
-
-    clearBtn.addEventListener('click', () => {
-      sourceTextEl.value = '';
-      charCountEl.textContent = '0 / 4000';
-      lastTranslation = '';
-      targetOutputEl.innerHTML = '<span class="placeholder-text">La traduction apparaîtra ici…</span>';
-      metaInfoEl.textContent = '';
-      copyBtn.disabled = true;
-      detailsPanel.hidden = true;
-      errorBanner.hidden = true;
-      sourceTextEl.focus();
-    });
-
-    copyBtn.addEventListener('click', async () => {
-      if (!lastTranslation) return;
-      await navigator.clipboard.writeText(lastTranslation);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copié !';
-      setTimeout(() => {
-        copyBtn.textContent = prev;
-      }, 1500);
-    });
-
-    swapBtn.addEventListener('click', () => {
-      const prevSrc = sourceLangEl.value;
-      sourceLangEl.value = targetLangEl.value;
-      targetLangEl.value = prevSrc;
-      if (lastTranslation) {
-        sourceTextEl.value = lastTranslation;
-        charCountEl.textContent = `${sourceTextEl.value.length} / 4000`;
-      }
-      syncLangUI();
-    });
-
-    document.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        sourceLangEl.value = chip.dataset.src || 'fr';
-        targetLangEl.value = chip.dataset.tgt || 'nqo';
-        sourceTextEl.value = chip.dataset.text || '';
-        charCountEl.textContent = `${sourceTextEl.value.length} / 4000`;
-        syncLangUI();
-        runTranslate();
-      });
-    });
-
-    logoutBtn.addEventListener('click', async () => {
-      await fetch('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/login';
-    });
-
-    syncLangUI();
-  </script>
 </Layout>

@@ -42,7 +42,7 @@ async function callOpenRouter(systemPrompt: string, userMessage: string): Promis
   if (!apiKey) {
     throw new Error('OPENROUTER_API_KEY manquante dans la configuration serveur.');
   }
-  const model = process.env.OPENROUTER_MODEL || 'google/gemini-2.5-flash';
+  const model = process.env.OPENROUTER_MODEL || 'google/gemini-3.8-flash';
 
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',

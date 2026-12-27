@@ -3,9 +3,20 @@ import '@malihub/dsml-core/css/dsml.css';
 
 interface Props {
   title: string;
+  hideNav?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, hideNav = false } = Astro.props;
+const pathname = Astro.url.pathname;
+const user = Astro.locals.user;
+
+const navItems = [
+  { href: '/', label: 'Accueil' },
+  { href: '/traducteur', label: 'Traducteur' },
+  { href: '/regles', label: 'Normes & Règles' },
+  { href: '/noms-propres', label: 'Noms propres' },
+  { href: '/francais-explicite', label: 'Français explicite' },
+];
 ---
 
 <!doctype html>
@@ -22,33 +33,42 @@ const { title } = Astro.props;
     />
     <style is:global>
       :root {
-        --kan-bg: var(--ml-color-bogolan-kaolin, #fbf8f1);
+        --kan-bg: #f6f8fc;
         --kan-surface: #ffffff;
-        --kan-surface-warm: #fdfbf6;
-        --kan-border: var(--ml-color-bogolan-sable, #efe4d1);
-        --kan-border-strong: #dfcfb3;
-        --kan-text: var(--ml-color-bogolan-nuit, #1c1917);
-        --kan-muted: #57534e;
-        --kan-green: var(--ml-color-green-600, #0a6428);
-        --kan-green-dark: var(--ml-color-green-800, #063c18);
-        --kan-green-soft: var(--ml-color-green-50, #eaf3ec);
-        --kan-gold: var(--ml-color-gold-400, #f5c518);
-        --kan-gold-soft: var(--ml-color-gold-50, #fbf6e7);
-        --kan-ocre: var(--ml-color-bogolan-ocre, #d97706);
-        --kan-red: var(--ml-color-red-500, #ce2029);
-        --kan-indigo: var(--ml-color-indigo-djenne, #1e3a8a);
+        --kan-surface-soft: #f8fafc;
+        --kan-border: #e2e8f0;
+        --kan-border-strong: #cbd5e1;
+        --kan-text: #0f172a;
+        --kan-muted: #475569;
+
+        /* Bleu roi DSML */
+        --kan-blue-950: #0f173a;
+        --kan-blue-900: #162456;
+        --kan-blue-800: var(--ml-color-indigo-djenne, #1e3a8a);
+        --kan-blue-700: var(--ml-color-indigo-segoo, #1d4ed8);
+        --kan-blue-600: #2563eb;
+        --kan-blue-100: #dbeafe;
+        --kan-blue-50: #eff6ff;
+
+        /* Orange vif / Ocre DSML */
+        --kan-orange-600: #ea580c;
+        --kan-orange-500: #f97316;
+        --kan-orange-400: #fb923c;
+        --kan-orange-100: #ffedd5;
+        --kan-orange-50: #fff7ed;
+
         --kan-hero-gradient: linear-gradient(
           135deg,
-          var(--ml-color-green-900, #0a3d1c) 0%,
-          var(--ml-color-green-700, #085020) 54%,
-          var(--ml-color-indigo-djenne, #1e3a8a) 100%
+          var(--kan-blue-950) 0%,
+          var(--kan-blue-800) 55%,
+          var(--kan-blue-700) 100%
         );
-        --kan-btn-gradient: linear-gradient(
+        --kan-orange-gradient: linear-gradient(
           135deg,
-          var(--ml-color-green-500, #0b7a2f) 0%,
-          var(--ml-color-green-700, #085020) 100%
+          var(--kan-orange-500) 0%,
+          var(--kan-orange-600) 100%
         );
-        --kan-shadow: 0 12px 36px rgba(28, 25, 23, 0.08), 0 2px 6px rgba(28, 25, 23, 0.04);
+        --kan-shadow: 0 12px 32px rgba(15, 23, 58, 0.08), 0 2px 6px rgba(15, 23, 58, 0.04);
       }
 
       * {
@@ -59,8 +79,8 @@ const { title } = Astro.props;
         margin: 0;
         background-color: var(--kan-bg);
         background-image:
-          radial-gradient(circle at 12% 0%, rgba(11, 122, 47, 0.06), transparent 40%),
-          radial-gradient(circle at 88% 8%, rgba(245, 197, 24, 0.08), transparent 36%);
+          radial-gradient(circle at 8% 0%, rgba(29, 78, 216, 0.07), transparent 38%),
+          radial-gradient(circle at 92% 6%, rgba(249, 115, 22, 0.08), transparent 34%);
         color: var(--kan-text);
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         min-height: 100vh;
@@ -69,21 +89,21 @@ const { title } = Astro.props;
         -webkit-font-smoothing: antialiased;
       }
 
-      .mali-stripe {
+      .top-accent {
         height: 4px;
         width: 100%;
         background: linear-gradient(
-          to right,
-          var(--ml-color-green-500, #0b7a2f) 0% 33.33%,
-          var(--ml-color-gold-400, #f5c518) 33.33% 66.66%,
-          var(--ml-color-red-500, #ce2029) 66.66% 100%
+          90deg,
+          var(--kan-blue-800) 0%,
+          var(--kan-blue-600) 55%,
+          var(--kan-orange-500) 100%
         );
       }
 
       .font-nko {
         font-family: 'Noto Sans NKo', 'Ebrima', system-ui, sans-serif;
-        font-size: 1.4rem;
-        line-height: 2.05;
+        font-size: 1.38rem;
+        line-height: 2;
       }
 
       .kan-container {
@@ -94,8 +114,130 @@ const { title } = Astro.props;
       }
 
       :focus-visible {
-        outline: 2px solid var(--kan-green);
+        outline: 2px solid var(--kan-orange-500);
         outline-offset: 2px;
+      }
+
+      /* Navigation portail */
+      .portal-header {
+        background: var(--kan-hero-gradient);
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+
+      .portal-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .portal-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: 0.06em;
+      }
+
+      .portal-brand .brand-nko {
+        color: var(--kan-orange-400);
+        font-size: 1.35rem;
+        line-height: 1;
+      }
+
+      .portal-links {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        flex-wrap: wrap;
+      }
+
+      .portal-link {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.48rem 0.85rem;
+        border-radius: 9px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .portal-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .portal-link.active {
+        background: var(--kan-orange-gradient);
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      }
+
+      .portal-user {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .portal-user-badge {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.12);
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+      }
+
+      .portal-logout {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .portal-logout:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .portal-footer {
+        margin-top: auto;
+        border-top: 1px solid var(--kan-border);
+        background: var(--kan-surface);
+        padding: 1.1rem 0;
+        font-size: 0.85rem;
+        color: var(--kan-muted);
+      }
+
+      .portal-footer-inner {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .portal-footer a {
+        color: var(--kan-blue-700);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .portal-footer a:hover {
+        text-decoration: underline;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -107,7 +249,63 @@ const { title } = Astro.props;
     </style>
   </head>
   <body>
-    <div class="mali-stripe" aria-hidden="true"></div>
+    <div class="top-accent" aria-hidden="true"></div>
+
+    {!hideNav && (
+      <header class="portal-header">
+        <div class="kan-container portal-nav-inner">
+          <a href="/" class="portal-brand">
+            <span>KAN</span>
+            <span aria-hidden="true" style="color: var(--kan-orange-400);">·</span>
+            <span class="brand-nko font-nko" dir="rtl">ߞߊ߲</span>
+          </a>
+
+          <nav class="portal-links" aria-label="Navigation principale">
+            {navItems.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname === item.href || pathname.startsWith(item.href + '/');
+              return (
+                <a href={item.href} class:list={['portal-link', { active: isActive }]}>
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div class="portal-user">
+            <span class="portal-user-badge">{user?.username || 'admin'}</span>
+            <button id="portal-logout-btn" class="portal-logout" type="button">
+              Déconnexion
+            </button>
+          </div>
+        </div>
+      </header>
+    )}
+
     <slot />
+
+    {!hideNav && (
+      <footer class="portal-footer">
+        <div class="kan-container portal-footer-inner">
+          <span>
+            Portail Kan · Bamanankan, N'Ko Mali &amp; Français explicite —
+            <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener">malihub-digital/kan</a>
+          </span>
+          <span>Malihub Digital · DSML</span>
+        </div>
+      </footer>
+    )}
+
+    {!hideNav && (
+      <script>
+        const btn = document.getElementById('portal-logout-btn');
+        btn?.addEventListener('click', async () => {
+          await fetch('/api/auth/logout', { method: 'POST' });
+          window.location.href = '/login';
+        });
+      </script>
+    )}
   </body>
 </html>
