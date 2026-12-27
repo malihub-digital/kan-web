@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="La démarche">
+  <section class="page-banner">
+    <div class="kan-container">
+      <h1>La démarche Kan</h1>
+      <p>Rendre l'écriture et la traduction du bambara simples, fidèles et accessibles à tous.</p>
+    </div>
+  </section>
+
+  <main class="kan-container demarche-main">
+    <div class="steps-grid">
+      <article class="pillar-card">
+        <span class="pillar-num">1</span>
+        <h2>Écrire le bambara parlé au Mali</h2>
+        <p>
+          Nos règles respectent la langue réellement parlée au Mali, aussi bien en écriture latine
+          avec les tons qu'en écriture N'Ko. L'objectif est qu'un lecteur malien comprenne
+          immédiatement le texte, sans effort artificiel.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <span class="pillar-num">2</span>
+        <h2>Clarifier avant de traduire</h2>
+        <p>
+          Les textes administratifs ou techniques en français sont souvent longs et indirects.
+          Avant de traduire en bambara, nous réécrivons la phrase en <strong>français explicite</strong> :
+          des phrases courtes, concrètes et directes qui se traduisent naturellement.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <span class="pillar-num">3</span>
+        <h2>Relier le latin tonal et le N'Ko</h2>
+        <p>
+          Une fois le texte écrit correctement en bambara latin avec les tons, le passage vers le N'Ko
+          (et l'inverse) se fait de façon directe et fiable, en respectant les noms propres et les règles
+          d'écriture.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <span class="pillar-num">4</span>
+        <h2>Construire ensemble, ouvertement</h2>
+        <p>
+          Toutes nos règles, nos listes de noms propres et nos propositions sont publiées librement.
+          Chacun peut les lire, les tester dans le traducteur et proposer des améliorations.
+        </p>
+      </article>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Aller plus loin</h3>
+        <p>Consultez le détail des règles d'écriture ou parcourez nos propositions sur les noms propres.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/regles" class="btn-blue">Voir les règles</a>
+        <a href="/propositions" class="btn-orange">Voir les propositions</a>
+      </div>
+    </div>
+  </main>
+
+  <style>
+    .page-banner {
+      background: var(--kan-hero-gradient);
+      color: #ffffff;
+      padding: 2rem 0 2.3rem;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.98rem;
+    }
+
+    .demarche-main {
+      padding-top: 2.25rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 760px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 58, 0.04);
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--kan-orange-gradient);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pillar-card h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.18rem;
+      color: var(--kan-text);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--kan-muted);
+    }
+
+    .cta-box {
+      margin-top: 2rem;
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-left: 4px solid var(--kan-blue-700);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.12rem;
+      color: var(--kan-text);
+    }
+
+    .cta-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--kan-muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-orange {
+      background: var(--kan-orange-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    .btn-blue {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-800);
+      border: 1px solid var(--kan-blue-100);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+  </style>
+</Layout>
