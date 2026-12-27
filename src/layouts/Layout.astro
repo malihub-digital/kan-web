@@ -123,9 +123,6 @@ const navItems = [
       body {
         margin: 0;
         background-color: var(--kan-bg);
-        background-image:
-          radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.08), transparent 38%),
-          radial-gradient(circle at 92% 6%, rgba(249, 115, 22, 0.08), transparent 34%);
         color: var(--kan-text);
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         min-height: 100vh;
@@ -133,17 +130,6 @@ const navItems = [
         flex-direction: column;
         -webkit-font-smoothing: antialiased;
         transition: background-color 0.2s ease, color 0.2s ease;
-      }
-
-      .mali-tricolor {
-        height: 4px;
-        width: 100%;
-        background: linear-gradient(
-          to right,
-          #0b7a2f 0% 33.33%,
-          #f5c518 33.33% 66.66%,
-          #ce2029 66.66% 100%
-        );
       }
 
       .font-nko {
@@ -164,121 +150,64 @@ const navItems = [
         outline-offset: 2px;
       }
 
-      /* Header DSML structuré */
-      .dsml-header {
-        background: var(--kan-surface);
-        border-bottom: 1px solid var(--kan-border);
+      /* Adaptation DSML native (.ml-header & .ml-flag) */
+      .ml-header {
+        background-color: var(--kan-surface) !important;
+        border-bottom: 1px solid var(--kan-border) !important;
         position: sticky;
         top: 0;
         z-index: 30;
       }
 
-      .dsml-header-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.85rem 0;
-        flex-wrap: wrap;
+      .ml-header .ml-flag {
+        display: flex !important;
       }
 
-      .dsml-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.9rem;
-        text-decoration: none;
-        color: var(--kan-text);
-      }
-
-      .dsml-crest {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        background: var(--kan-hero-gradient);
-        color: #ffffff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.25rem;
-        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-        flex-shrink: 0;
-      }
-
-      .dsml-brand-text {
-        display: flex;
-        flex-direction: column;
-        gap: 0.1rem;
-      }
-
-      .dsml-brand-name {
-        font-weight: 800;
-        font-size: 1.15rem;
-        letter-spacing: 0.03em;
-        color: var(--kan-text);
+      .ml-header .site-title {
+        color: var(--kan-text) !important;
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
       }
 
-      .dsml-brand-nko {
+      .ml-header .brand-title {
+        color: var(--kan-muted) !important;
+      }
+
+      .brand-nko {
         color: var(--kan-orange-500);
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         line-height: 1;
       }
 
-      .dsml-brand-sub {
-        font-size: 0.78rem;
-        color: var(--kan-muted);
-      }
-
-      .dsml-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-      }
-
-      .theme-toggle {
+      .theme-toggle,
+      .portal-logout {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
         background: var(--kan-surface-soft);
         color: var(--kan-text);
         border: 1px solid var(--kan-border-strong);
-        border-radius: 9px;
-        padding: 0.45rem 0.8rem;
+        border-radius: 8px;
+        padding: 0.45rem 0.85rem;
         font-size: 0.84rem;
         font-weight: 600;
         cursor: pointer;
         transition: border-color 0.15s ease, background 0.15s ease;
       }
 
-      .theme-toggle:hover {
+      .theme-toggle:hover,
+      .portal-logout:hover {
         border-color: var(--kan-orange-500);
         background: var(--kan-orange-50);
       }
 
-      .portal-logout {
-        background: var(--kan-surface-soft);
-        color: var(--kan-text);
-        border: 1px solid var(--kan-border-strong);
-        border-radius: 9px;
-        padding: 0.45rem 0.85rem;
-        font-size: 0.84rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .portal-logout:hover {
-        border-color: var(--kan-orange-500);
-        color: var(--kan-orange-600);
-      }
-
-      .dsml-nav-bar {
+      .ml-nav-wrap {
         border-top: 1px solid var(--kan-border);
         background: var(--kan-surface-soft);
       }
 
-      .dsml-nav-links {
+      .ml-nav-list {
         display: flex;
         align-items: center;
         gap: 0.25rem;
@@ -286,38 +215,38 @@ const navItems = [
         padding: 0.45rem 0;
       }
 
-      .dsml-nav-link {
-        color: var(--kan-muted);
+      .ml-nav-item {
+        color: var(--kan-muted) !important;
         text-decoration: none;
         font-size: 0.9rem;
         font-weight: 600;
         padding: 0.5rem 0.9rem;
         border-radius: 8px;
         white-space: nowrap;
-        position: relative;
         transition: color 0.15s ease, background 0.15s ease;
       }
 
-      .dsml-nav-link:hover {
-        color: var(--kan-text);
-        background: var(--kan-blue-50);
+      .ml-nav-item:hover {
+        color: var(--kan-text) !important;
+        background: var(--kan-blue-50) !important;
       }
 
-      .dsml-nav-link.active {
-        color: #ffffff;
-        background: var(--kan-orange-gradient);
+      .ml-nav-item.active {
+        color: #ffffff !important;
+        background: var(--kan-orange-gradient) !important;
         box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
       }
 
-      /* Footer DSML structuré */
-      .dsml-footer {
+      /* Footer DSML natif (.ml-footer) */
+      .ml-footer {
         margin-top: auto;
-        background: var(--kan-surface);
-        border-top: 2px solid var(--kan-blue-700);
-        color: var(--kan-muted);
+        background-color: var(--kan-surface) !important;
+        border-top: 3px solid var(--kan-blue-700) !important;
+        color: var(--kan-muted) !important;
+        padding: 0 !important;
       }
 
-      .dsml-footer-grid {
+      .footer-grid {
         display: grid;
         grid-template-columns: 1.5fr 1fr 1fr;
         gap: 2rem;
@@ -325,27 +254,34 @@ const navItems = [
       }
 
       @media (max-width: 760px) {
-        .dsml-footer-grid {
+        .footer-grid {
           grid-template-columns: 1fr;
           gap: 1.5rem;
         }
       }
 
-      .dsml-footer-title {
-        font-size: 0.9rem;
+      .footer-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-col-title {
+        font-size: 0.92rem;
         font-weight: 700;
-        color: var(--kan-text);
+        color: var(--kan-text) !important;
         margin: 0 0 0.7rem;
       }
 
-      .dsml-footer-desc {
+      .footer-desc {
         margin: 0;
         font-size: 0.88rem;
         line-height: 1.6;
         max-width: 42ch;
       }
 
-      .dsml-footer-list {
+      .footer-list {
         list-style: none;
         margin: 0;
         padding: 0;
@@ -354,18 +290,18 @@ const navItems = [
         gap: 0.45rem;
       }
 
-      .dsml-footer-list a {
-        color: var(--kan-muted);
+      .footer-list a {
+        color: var(--kan-muted) !important;
         text-decoration: none;
         font-size: 0.88rem;
       }
 
-      .dsml-footer-list a:hover {
-        color: var(--kan-orange-600);
+      .footer-list a:hover {
+        color: var(--kan-orange-600) !important;
         text-decoration: underline;
       }
 
-      .dsml-footer-bottom {
+      .footer-bottom {
         border-top: 1px solid var(--kan-border);
         padding: 1rem 0;
         display: flex;
@@ -384,45 +320,51 @@ const navItems = [
     </style>
   </head>
   <body>
-    <div class="mali-tricolor" aria-hidden="true"></div>
-
     {!hideNav && (
-      <header class="dsml-header">
-        <div class="kan-container dsml-header-top">
-          <a href="/" class="dsml-brand">
-            <span class="dsml-crest font-nko" aria-hidden="true">ߞ</span>
-            <span class="dsml-brand-text">
-              <span class="dsml-brand-name">
-                <span>KAN</span>
-                <span class="dsml-brand-nko font-nko" dir="rtl">ߞߊ߲</span>
-              </span>
-              <span class="dsml-brand-sub">Malihub Digital · Langues du Mali</span>
-            </span>
-          </a>
+      <header class="ml-header">
+        <div class="kan-container">
+          <div class="header-top">
+            <a href="/" class="brand-block">
+              <div class="ml-flag" aria-hidden="true">
+                <span class="green"></span>
+                <span class="yellow"></span>
+                <span class="red"></span>
+              </div>
+              <div class="brand-text">
+                <span class="brand-title">Malihub Digital</span>
+                <div class="site-title-wrapper">
+                  <span class="site-title">
+                    <span>KAN</span>
+                    <span class="brand-nko font-nko" dir="rtl">ߞߊ߲</span>
+                  </span>
+                </div>
+              </div>
+            </a>
 
-          <div class="dsml-header-actions">
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer de thème">
-              <span id="theme-icon" aria-hidden="true">☾</span>
-              <span id="theme-label">Sombre</span>
-            </button>
-
-            {user && (
-              <button id="portal-logout-btn" class="portal-logout" type="button">
-                Verrouiller
+            <div class="header-actions">
+              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer de thème">
+                <span id="theme-icon" aria-hidden="true">☾</span>
+                <span id="theme-label">Sombre</span>
               </button>
-            )}
+
+              {user && (
+                <button id="portal-logout-btn" class="portal-logout" type="button">
+                  Verrouiller
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
-        <nav class="dsml-nav-bar" aria-label="Navigation principale">
-          <div class="kan-container dsml-nav-links">
+        <nav class="ml-nav-wrap" aria-label="Navigation principale">
+          <div class="kan-container ml-nav-list">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/'
                   ? pathname === '/'
                   : pathname === item.href || pathname.startsWith(item.href + '/');
               return (
-                <a href={item.href} class:list={['dsml-nav-link', { active: isActive }]}>
+                <a href={item.href} class:list={['ml-nav-item', { active: isActive }]}>
                   {item.label}
                 </a>
               );
@@ -435,20 +377,26 @@ const navItems = [
     <slot />
 
     {!hideNav && (
-      <footer class="dsml-footer">
+      <footer class="ml-footer">
         <div class="kan-container">
-          <div class="dsml-footer-grid">
+          <div class="footer-grid">
             <div>
-              <p class="dsml-footer-title">KAN · Malihub Digital</p>
-              <p class="dsml-footer-desc">
+              <div class="footer-brand-row">
+                <div class="ml-flag" aria-hidden="true">
+                  <span class="green"></span>
+                  <span class="yellow"></span>
+                  <span class="red"></span>
+                </div>
+                <p class="footer-col-title" style="margin: 0;">KAN · Malihub Digital</p>
+              </div>
+              <p class="footer-desc">
                 Portail ouvert dédié au Bamanankan, au N'Ko du Mali et au Français explicite.
-                Construit avec le Design System Mali (DSML).
               </p>
             </div>
 
             <div>
-              <p class="dsml-footer-title">Rubriques</p>
-              <ul class="dsml-footer-list">
+              <p class="footer-col-title">Rubriques</p>
+              <ul class="footer-list">
                 <li><a href="/">Accueil</a></li>
                 <li><a href="/traducteur">Traducteur</a></li>
                 <li><a href="/regles">Normes &amp; Règles</a></li>
@@ -458,20 +406,19 @@ const navItems = [
             </div>
 
             <div>
-              <p class="dsml-footer-title">Code &amp; Ressources</p>
-              <ul class="dsml-footer-list">
+              <p class="footer-col-title">Ressources</p>
+              <ul class="footer-list">
                 <li><a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener">Dépôt GitHub Kan</a></li>
                 <li><a href="https://dsml.malihub.digital" target="_blank" rel="noopener">Design System Mali (DSML)</a></li>
               </ul>
             </div>
           </div>
 
-          <div class="dsml-footer-bottom">
+          <div class="footer-bottom">
             <span>© Malihub Digital — Ressources libres</span>
-            <span>Design System Mali · Bleu roi &amp; Orange</span>
+            <span>Design System Mali (DSML)</span>
           </div>
         </div>
-        <div class="mali-tricolor" aria-hidden="true"></div>
       </footer>
     )}
 
