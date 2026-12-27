@@ -525,10 +525,12 @@ function formatPos(pos: string): { label: string; desc: string } | null {
 
     .dict-table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .dict-table {
       width: 100%;
+      min-width: 680px;
       border-collapse: collapse;
     }
 

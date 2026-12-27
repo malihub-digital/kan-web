@@ -81,7 +81,7 @@ import Layout from '../layouts/Layout.astro';
       display: grid;
       grid-template-columns: 1.1fr 1fr;
       gap: 1.35rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     @media (max-width: 780px) {
@@ -187,8 +187,10 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .github-note a {
-      color: var(--kan-blue-700);
+      color: var(--kan-orange-600);
       font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
   </style>
 

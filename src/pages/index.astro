@@ -7,7 +7,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="kan-container hero-inner">
       <span class="hero-eyebrow">Portail des langues du Mali</span>
       <h1>
-        Écrire et traduire le <span class="accent-orange">Bamanankan</span> et le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span>
+        Écrire et traduire le <span class="accent-orange">Bamanankan</span> et <span class="nowrap">le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span></span>
       </h1>
       <p class="hero-lead">
         Ce portail propose un traducteur, une démarche claire, des règles d'écriture simples
@@ -20,6 +20,25 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <section class="repo-announce" aria-label="Dépôt open-source">
+    <div class="kan-container repo-announce-inner">
+      <div class="repo-announce-text">
+        <span class="repo-badge">Travail ouvert</span>
+        <p>
+          Les règles linguistiques, scripts de transcodage et données ouvertes sont élaborés publiquement sur GitHub.
+        </p>
+      </div>
+      <a
+        href="https://github.com/malihub-digital/kan"
+        target="_blank"
+        rel="noopener"
+        class="repo-announce-link"
+      >
+        Voir le dépôt malihub-digital/kan →
+      </a>
+    </div>
+  </section>
+
   <main class="kan-container portal-main">
     <div class="section-head">
       <h2>Découvrir le portail</h2>
@@ -27,7 +46,10 @@ import Layout from '../layouts/Layout.astro';
 
     <div class="cards-grid">
       <a href="/traducteur" class="portal-card card-featured">
-        <div class="card-tag tag-orange">Outil</div>
+        <div class="card-tags">
+          <span class="card-tag tag-orange">Outil</span>
+          <span class="card-tag tag-muted">Accès protégé</span>
+        </div>
         <h3>Traducteur</h3>
         <p>
           Traduisez un texte entre le français, l'anglais, le bambara latin et le N'Ko.
@@ -70,6 +92,20 @@ import Layout from '../layouts/Layout.astro';
         </p>
         <span class="card-link">Ouvrir le dictionnaire →</span>
       </a>
+
+      <a
+        href="https://github.com/malihub-digital/kan"
+        target="_blank"
+        rel="noopener"
+        class="portal-card"
+      >
+        <div class="card-tag tag-orange">Open Source</div>
+        <h3>Dépôt GitHub (kan)</h3>
+        <p>
+          Suivez l'avancement du projet, consultez les scripts Python, les normes et proposez vos contributions sur <strong>malihub-digital/kan</strong>.
+        </p>
+        <span class="card-link">Accéder au dépôt →</span>
+      </a>
     </div>
   </main>
 
@@ -81,7 +117,81 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .hero-inner {
-      max-width: 780px;
+      max-width: 860px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .repo-announce {
+      background: var(--kan-surface);
+      border-bottom: 1px solid var(--kan-border);
+      padding: 0.9rem 0;
+    }
+
+    .repo-announce-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-announce-text {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .repo-announce-text p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--kan-muted);
+    }
+
+    .repo-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-700);
+      border: 1px solid var(--kan-blue-100);
+    }
+
+    a.repo-announce-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--kan-orange-600) !important;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    a.repo-announce-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .card-tags .card-tag {
+      margin-bottom: 0;
+    }
+
+    .tag-muted {
+      background: var(--kan-surface-soft);
+      color: var(--kan-muted);
+      border: 1px solid var(--kan-border);
     }
 
     .hero-eyebrow {

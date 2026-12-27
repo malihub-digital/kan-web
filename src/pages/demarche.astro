@@ -46,7 +46,8 @@ import Layout from '../layouts/Layout.astro';
         <span class="pillar-num">4</span>
         <h2>Construire ensemble, ouvertement</h2>
         <p>
-          Toutes nos règles, nos listes de noms propres et nos propositions sont publiées librement.
+          Toutes nos règles, nos listes de noms propres et nos propositions sont publiées librement sur le dépôt
+          <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener" class="inline-link">malihub-digital/kan</a>.
           Chacun peut les lire, les tester dans le traducteur et proposer des améliorations.
         </p>
       </article>
@@ -59,6 +60,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
       <div class="cta-actions">
         <a href="/propositions" class="btn-orange">Voir les propositions</a>
+        <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener" class="btn-blue">Voir le dépôt GitHub</a>
       </div>
     </div>
   </main>
@@ -132,6 +134,13 @@ import Layout from '../layouts/Layout.astro';
       font-size: 0.95rem;
       line-height: 1.65;
       color: var(--kan-muted);
+    }
+
+    .inline-link {
+      color: var(--kan-orange-600);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .cta-box {

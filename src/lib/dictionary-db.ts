@@ -187,9 +187,10 @@ export function searchDictionary(opts: {
       END AS match_rank
     FROM candidates c
     JOIN entries e ON e.id = c.id
-    WHERE 1=1 ${nkoClause}
+    WHERE (e.fr != '' OR e.nko != '') ${nkoClause}
     ORDER BY
       match_rank ASC,
+      CASE WHEN e.fr != '' AND e.nko != '' THEN 0 WHEN e.fr != '' THEN 1 ELSE 2 END ASC,
       e.tier ASC,
       CASE WHEN e.nko_status = 'attested' THEN 0 WHEN e.nko_status = 'transcoded' THEN 1 ELSE 2 END ASC,
       length(e.bm_tonal) ASC

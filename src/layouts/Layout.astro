@@ -227,7 +227,8 @@ const navItems = [
         background: var(--kan-blue-50) !important;
       }
 
-      .ml-nav-item.active {
+      .ml-header .ml-nav-item.active,
+      [data-theme='dark'] .ml-header .ml-nav-item.active {
         color: #ffffff !important;
         background: var(--kan-orange-gradient) !important;
         box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
@@ -426,7 +427,8 @@ const navItems = [
                 </div>
               </div>
               <p class="footer-desc">
-                Portail ouvert dédié au Bamanankan et au N'Ko du Mali.
+                Portail ouvert dédié au Bamanankan et au N'Ko du Mali. Les règles, scripts et données ouvertes sont élaborés publiquement sur le dépôt
+                <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener" style="color:var(--kan-orange-600);font-weight:600;text-decoration:none;">malihub-digital/kan</a>.
               </p>
             </div>
 
@@ -446,7 +448,7 @@ const navItems = [
               <p class="footer-col-title">Contact &amp; Ressources</p>
               <ul class="footer-list">
                 <li><a href="/contact">Contact</a></li>
-                <li><a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener">Dépôt GitHub</a></li>
+                <li><a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener">Dépôt GitHub (malihub-digital/kan)</a></li>
                 <li><a href="https://dsml.malihub.digital" target="_blank" rel="noopener">Design System Mali (DSML)</a></li>
               </ul>
             </div>

@@ -283,10 +283,12 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
 
     .np-table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .np-table {
       width: 100%;
+      min-width: 620px;
       border-collapse: collapse;
     }
 
