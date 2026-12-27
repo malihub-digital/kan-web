@@ -356,6 +356,50 @@ const navItems = [
           animation-duration: 0.01ms !important;
         }
       }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .global-lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0.18rem;
+        border-radius: 999px;
+        background: var(--kan-surface-soft);
+        border: 1px solid var(--kan-border);
+      }
+
+      .gl-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--kan-muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        cursor: pointer;
+        line-height: 1.25;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .gl-btn:hover {
+        color: var(--kan-text);
+      }
+
+      .gl-btn.is-active {
+        background: var(--kan-blue-800);
+        color: #ffffff;
+      }
+
+      [data-theme='dark'] .gl-btn.is-active {
+        background: var(--kan-orange-500);
+        color: #0b1120;
+      }
     </style>
   </head>
   <body>
@@ -377,16 +421,24 @@ const navItems = [
               </div>
             </a>
 
-            <button
-              id="mobile-menu-btn"
-              class="mobile-menu-btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="main-nav"
-            >
-              <span id="mobile-menu-icon" aria-hidden="true">☰</span>
-              <span>Menu</span>
-            </button>
+            <div class="header-actions">
+              <div class="global-lang-switcher" role="group" aria-label="Langue des blocs éditoriaux">
+                <button type="button" class="gl-btn is-active" data-global-lang="fr" aria-pressed="true">FR</button>
+                <button type="button" class="gl-btn" data-global-lang="bm" aria-pressed="false">BM</button>
+                <button type="button" class="gl-btn font-nko" data-global-lang="nko" aria-pressed="false" dir="rtl">ߒߞߏ</button>
+              </div>
+
+              <button
+                id="mobile-menu-btn"
+                class="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="main-nav"
+              >
+                <span id="mobile-menu-icon" aria-hidden="true">☰</span>
+                <span>Menu</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -497,6 +549,34 @@ const navItems = [
       });
 
       updateThemeBtn();
+
+      // Global editorial language switcher (syncs all TrilingualSlide components)
+      const globalLangBtns = document.querySelectorAll<HTMLButtonElement>('[data-global-lang]');
+      function updateGlobalLangUI(lang: string) {
+        globalLangBtns.forEach((btn) => {
+          const active = btn.dataset.globalLang === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      try {
+        const savedLang = localStorage.getItem('kan-lang');
+        if (savedLang === 'fr' || savedLang === 'bm' || savedLang === 'nko') {
+          updateGlobalLangUI(savedLang);
+        }
+      } catch {}
+
+      globalLangBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.globalLang || 'fr';
+          try {
+            localStorage.setItem('kan-lang', lang);
+          } catch {}
+          updateGlobalLangUI(lang);
+          window.dispatchEvent(new CustomEvent('kan:lang-change', { detail: { lang } }));
+        });
+      });
     </script>
   </body>
 </html>

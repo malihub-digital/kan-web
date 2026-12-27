@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TrilingualSlide from '../components/TrilingualSlide.astro';
 import { getDictionaryStats, searchDictionary } from '../lib/dictionary-db';
+import { EDITORIAL } from '../i18n/editorial';
 
 const stats = getDictionaryStats();
 const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
@@ -54,39 +56,22 @@ function formatPos(pos: string): { label: string; desc: string } | null {
   </section>
 
   <main class="kan-container dict-main">
+    <div style="margin-bottom: 1rem;">
+      <TrilingualSlide
+        variant="card"
+        fr={EDITORIAL.dictionnaire.intro.fr}
+        bm={EDITORIAL.dictionnaire.intro.bm}
+        nko={EDITORIAL.dictionnaire.intro.nko}
+        label="Comment ce dictionnaire est constitué (Français, Bamanankan, N'Ko)"
+      />
+    </div>
+
     <details class="intro-box">
       <summary class="intro-summary">
-        <span>Comment ce dictionnaire est constitué (Français · Bamanankan · ߒߞߏ)</span>
+        <span>Légende des sources N'Ko (Attesté · Transcodé)</span>
         <span class="intro-chevron" aria-hidden="true">▾</span>
       </summary>
       <div class="intro-body">
-        <div class="intro-grid">
-          <div class="intro-col">
-            <span class="lang-tag">Français</span>
-            <p>
-              Ce dictionnaire rassemble des mots issus de lexiques ouverts en français, en bambara latin
-              et en N'Ko. Il est en construction continue : chaque visiteur peut proposer un ajout ou une
-              correction.
-            </p>
-          </div>
-          <div class="intro-col">
-            <span class="lang-tag">Bamanankan</span>
-            <p>
-              Nìn daɲɛgafe bɛ daɲɛw lajɛ ka bɔ daɲɛgafe dayɛlɛlenw na faransɛkan, bamanankan latɛn ni
-              N'Ko sɛbɛnni na. Ni N'Ko sɛbɛnni bɔra daɲɛgafe sɛbɛnlen kɔnɔ, a bɛ jira ko a sɛmɛntiyalen
-              don. Ni a yɛlɛmana ka bɔ bamanankan latɛn na, a bɛ jira ko a yɛlɛmalen don.
-            </p>
-          </div>
-          <div class="intro-col">
-            <span class="lang-tag">ߒߞߏ</span>
-            <p dir="rtl" class="font-nko nko-intro">
-              ߣߌ߲߬ ߘߊߢߍߜߊߝߋ ߓߍ߫ ߘߊߢߍߥߎ߬ ߟߊߖߍ ߞߊ ߓߐ ߘߊߢߍߜߊߝߋ ߘߊߦߍߟߍߟߋ߲ߥߎ߬ ߣߊ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߣߊ.
-              ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߓߐߙߊ ߘߊߢߍߜߊߝߋ ߛߍߓߍ߲ߟߋ߲ ߞߣߐ߫߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߛߍߡߍ߲ߕߌߦߊߟߋ߲ ߘߏ߲.
-              ߣߌ ߊ ߦߍߟߍߡߊߣߊ ߞߊ ߓߐ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߊ߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߦߍߟߍߡߊߟߋ߲ ߘߏ߲.
-            </p>
-          </div>
-        </div>
-
         <div class="legend-bar">
           <div class="legend-item">
             <span class="badge-attested">Attesté</span>

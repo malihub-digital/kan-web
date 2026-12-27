@@ -1,0 +1,458 @@
+---
+interface Props {
+  fr: string;
+  bm: string;
+  nko: string;
+  titleFr?: string;
+  titleBm?: string;
+  titleNko?: string;
+  variant?: 'card' | 'hero' | 'banner' | 'subtle';
+  label?: string;
+}
+
+const {
+  fr,
+  bm,
+  nko,
+  titleFr,
+  titleBm,
+  titleNko,
+  variant = 'card',
+  label = 'Contenu trilingue (Français, Bamanankan, N’Ko)',
+} = Astro.props;
+
+const hasTitle = Boolean(titleFr || titleBm || titleNko);
+---
+
+<div
+  class:list={['ts-root', `ts-${variant}`]}
+  data-trilingual-slide
+  data-active-lang="fr"
+  role="region"
+  aria-label={label}
+>
+  <div class="ts-bar">
+    <div class="ts-pills" role="tablist" aria-label="Langue du bloc">
+      <button
+        type="button"
+        role="tab"
+        class="ts-pill is-active"
+        data-ts-go="fr"
+        aria-selected="true"
+      >
+        FR
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="ts-pill"
+        data-ts-go="bm"
+        aria-selected="false"
+      >
+        BM
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="ts-pill font-nko"
+        data-ts-go="nko"
+        aria-selected="false"
+        dir="rtl"
+      >
+        ߒߞߏ
+      </button>
+    </div>
+
+    <div class="ts-arrows" aria-label="Faire glisser les langues">
+      <button
+        type="button"
+        class="ts-arrow"
+        data-ts-prev
+        aria-label="Langue précédente"
+        disabled
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="ts-arrow"
+        data-ts-next
+        aria-label="Langue suivante"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <div class="ts-track" data-ts-track tabindex="0">
+    <div class="ts-slide" data-ts-slide="fr" lang="fr" dir="ltr">
+      {hasTitle && titleFr && <h3 class="ts-title">{titleFr}</h3>}
+      <p class="ts-body">{fr}</p>
+    </div>
+    <div class="ts-slide" data-ts-slide="bm" lang="bm" dir="ltr">
+      {hasTitle && titleBm && <h3 class="ts-title">{titleBm}</h3>}
+      <p class="ts-body">{bm}</p>
+    </div>
+    <div class="ts-slide ts-slide-nko" data-ts-slide="nko" lang="nqo" dir="rtl">
+      {hasTitle && titleNko && <h3 class="ts-title font-nko">{titleNko}</h3>}
+      <p class="ts-body font-nko">{nko}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const LANGS = ['fr', 'bm', 'nko'] as const;
+  type KanLang = (typeof LANGS)[number];
+
+  function initTrilingualSlides() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-trilingual-slide]');
+    if (!roots.length) return;
+
+    const getSavedLang = (): KanLang => {
+      try {
+        const v = localStorage.getItem('kan-lang');
+        if (v === 'fr' || v === 'bm' || v === 'nko') return v;
+      } catch {}
+      return 'fr';
+    };
+
+    const setRootLang = (root: HTMLElement, lang: KanLang, instant = false) => {
+      const track = root.querySelector<HTMLElement>('[data-ts-track]');
+      const idx = LANGS.indexOf(lang);
+      if (!track || idx < 0) return;
+
+      const width = track.clientWidth;
+      if (width > 0) {
+        track.scrollTo({
+          left: idx * width,
+          behavior: instant ? 'auto' : 'smooth',
+        });
+      }
+      updateUI(root, lang);
+    };
+
+    const updateUI = (root: HTMLElement, lang: KanLang) => {
+      root.dataset.activeLang = lang;
+      const idx = LANGS.indexOf(lang);
+
+      root.querySelectorAll<HTMLButtonElement>('[data-ts-go]').forEach((btn) => {
+        const active = btn.dataset.tsGo === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-ts-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-ts-next]');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= LANGS.length - 1;
+    };
+
+    const initialLang = getSavedLang();
+
+    roots.forEach((root) => {
+      if (root.dataset.tsBound === '1') return;
+      root.dataset.tsBound = '1';
+
+      const track = root.querySelector<HTMLElement>('[data-ts-track]');
+      if (!track) return;
+
+      root.querySelectorAll<HTMLButtonElement>('[data-ts-go]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const target = btn.dataset.tsGo as KanLang;
+          if (target) setRootLang(root, target);
+        });
+      });
+
+      root.querySelector<HTMLButtonElement>('[data-ts-prev]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const cur = (root.dataset.activeLang as KanLang) || 'fr';
+        const idx = LANGS.indexOf(cur);
+        if (idx > 0) setRootLang(root, LANGS[idx - 1]);
+      });
+
+      root.querySelector<HTMLButtonElement>('[data-ts-next]')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const cur = (root.dataset.activeLang as KanLang) || 'fr';
+        const idx = LANGS.indexOf(cur);
+        if (idx < LANGS.length - 1) setRootLang(root, LANGS[idx + 1]);
+      });
+
+      // Keyboard navigation on track
+      track.addEventListener('keydown', (e) => {
+        const cur = (root.dataset.activeLang as KanLang) || 'fr';
+        const idx = LANGS.indexOf(cur);
+        if (e.key === 'ArrowRight' && idx < LANGS.length - 1) {
+          e.preventDefault();
+          setRootLang(root, LANGS[idx + 1]);
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          e.preventDefault();
+          setRootLang(root, LANGS[idx - 1]);
+        }
+      });
+
+      // Sync UI when user swipes horizontally on mobile/trackpad
+      let scrollTimer: number | undefined;
+      track.addEventListener(
+        'scroll',
+        () => {
+          window.clearTimeout(scrollTimer);
+          scrollTimer = window.setTimeout(() => {
+            const width = track.clientWidth;
+            if (width <= 0) return;
+            const idx = Math.round(track.scrollLeft / width);
+            const clamped = Math.max(0, Math.min(LANGS.length - 1, idx));
+            updateUI(root, LANGS[clamped]);
+          }, 50);
+        },
+        { passive: true }
+      );
+
+      if (initialLang !== 'fr') {
+        requestAnimationFrame(() => setRootLang(root, initialLang, true));
+      }
+    });
+
+    if (!(window as unknown as Record<string, boolean>).__kanTsGlobalBound) {
+      (window as unknown as Record<string, boolean>).__kanTsGlobalBound = true;
+      window.addEventListener('kan:lang-change', (ev) => {
+        const detail = (ev as CustomEvent<{ lang: KanLang }>).detail;
+        if (!detail?.lang) return;
+        document.querySelectorAll<HTMLElement>('[data-trilingual-slide]').forEach((root) => {
+          setRootLang(root, detail.lang);
+        });
+      });
+    }
+  }
+
+  initTrilingualSlides();
+</script>
+
+<style>
+  .ts-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .ts-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ts-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.18rem;
+    border-radius: 999px;
+    background: var(--kan-surface-soft);
+    border: 1px solid var(--kan-border);
+  }
+
+  .ts-pill {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--kan-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.25;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ts-pill:hover {
+    color: var(--kan-text);
+  }
+
+  .ts-pill.is-active {
+    background: var(--kan-blue-800);
+    color: #ffffff;
+  }
+
+  [data-theme='dark'] .ts-pill.is-active {
+    background: var(--kan-orange-500);
+    color: #0b1120;
+  }
+
+  .ts-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .ts-arrow {
+    appearance: none;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--kan-border);
+    background: var(--kan-surface);
+    color: var(--kan-text);
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .ts-arrow:hover:not(:disabled) {
+    border-color: var(--kan-orange-500);
+    color: var(--kan-orange-600);
+  }
+
+  .ts-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .ts-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    border-radius: 10px;
+  }
+
+  .ts-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ts-track:focus-visible {
+    outline: 2px solid var(--kan-orange-500);
+    outline-offset: 2px;
+  }
+
+  .ts-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-sizing: border-box;
+  }
+
+  .ts-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--kan-blue-950);
+    line-height: 1.3;
+  }
+
+  .ts-body {
+    margin: 0;
+    color: var(--kan-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .ts-slide-nko .ts-title {
+    font-size: 1.24rem;
+    line-height: 1.5;
+  }
+
+  .ts-slide-nko .ts-body {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: var(--kan-text);
+  }
+
+  /* Variant: card (standalone bordered box, e.g. intro on noms-propres / dictionnaire / propositions/[slug]) */
+  .ts-card {
+    background: var(--kan-surface);
+    border: 1px solid var(--kan-border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 58, 0.03);
+  }
+
+  /* Variant: subtle (inside an existing card like demarche pillars or contact cards) */
+  .ts-subtle {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  /* Variant: hero & banner (on dark royal-blue gradient) */
+  .ts-hero .ts-pills,
+  .ts-banner .ts-pills {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .ts-hero .ts-pill,
+  .ts-banner .ts-pill {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .ts-hero .ts-pill:hover,
+  .ts-banner .ts-pill:hover {
+    color: #ffffff;
+  }
+
+  .ts-hero .ts-pill.is-active,
+  .ts-banner .ts-pill.is-active {
+    background: var(--kan-orange-500);
+    color: #ffffff;
+  }
+
+  .ts-hero .ts-arrow,
+  .ts-banner .ts-arrow {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .ts-hero .ts-arrow:hover:not(:disabled),
+  .ts-banner .ts-arrow:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+
+  .ts-hero .ts-body,
+  .ts-banner .ts-body,
+  .ts-hero .ts-slide-nko .ts-body,
+  .ts-banner .ts-slide-nko .ts-body {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .ts-hero .ts-body {
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .ts-hero .ts-slide-nko .ts-body {
+    font-size: 1.2rem;
+    line-height: 1.9;
+  }
+
+  .ts-banner .ts-body {
+    font-size: 0.98rem;
+  }
+
+  @media (max-width: 640px) {
+    .ts-arrows {
+      display: none;
+    }
+  }
+</style>

@@ -1,12 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TrilingualSlide from '../components/TrilingualSlide.astro';
+import { EDITORIAL } from '../i18n/editorial';
 ---
 
 <Layout title="Contact">
   <section class="page-banner">
     <div class="kan-container">
       <h1>Contact</h1>
-      <p>Écrivez-nous pour proposer une entrée, poser une question ou donner votre avis sur nos propositions.</p>
+      <div class="banner-slide">
+        <TrilingualSlide
+          variant="banner"
+          fr={EDITORIAL.contact.bannerSubtitle.fr}
+          bm={EDITORIAL.contact.bannerSubtitle.bm}
+          nko={EDITORIAL.contact.bannerSubtitle.nko}
+        />
+      </div>
     </div>
   </section>
 
@@ -14,9 +23,14 @@ import Layout from '../layouts/Layout.astro';
     <div class="contact-grid">
       <section class="contact-card contact-primary">
         <h2>Nous écrire par email</h2>
-        <p>
-          Pour toute proposition ou remarque, vous pouvez nous contacter directement à cette adresse :
-        </p>
+        <div style="margin-bottom: 1rem;">
+          <TrilingualSlide
+            variant="subtle"
+            fr={EDITORIAL.contact.emailBody.fr}
+            bm={EDITORIAL.contact.emailBody.bm}
+            nko={EDITORIAL.contact.emailBody.nko}
+          />
+        </div>
 
         <div class="email-box">
           <span class="email-value">contact@malihub.digital</span>
@@ -33,6 +47,14 @@ import Layout from '../layouts/Layout.astro';
 
       <section class="contact-card">
         <h2>Comment contribuer ?</h2>
+        <div style="margin-bottom: 1rem;">
+          <TrilingualSlide
+            variant="subtle"
+            fr={EDITORIAL.contact.contributeBody.fr}
+            bm={EDITORIAL.contact.contributeBody.bm}
+            nko={EDITORIAL.contact.contributeBody.nko}
+          />
+        </div>
         <ul class="contrib-list">
           <li>
             <strong>Proposer un nom propre</strong> : indiquez le nom en français, en bambara latin et en N'Ko si vous le connaissez.

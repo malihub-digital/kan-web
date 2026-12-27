@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import TrilingualSlide from '../../components/TrilingualSlide.astro';
 import { KAN_DOCS, readKanFile, simpleMarkdownToHtml } from '../../lib/kan-docs';
+import { EDITORIAL } from '../../i18n/editorial';
 
 const { slug } = Astro.params;
 const activeDoc = KAN_DOCS.find((d) => d.slug === slug);
@@ -8,6 +10,8 @@ const activeDoc = KAN_DOCS.find((d) => d.slug === slug);
 if (!activeDoc) {
   return Astro.redirect('/propositions');
 }
+
+const tDoc = EDITORIAL.docs[activeDoc.slug as keyof typeof EDITORIAL.docs];
 
 let htmlContent = '';
 try {
@@ -45,6 +49,20 @@ try {
     </aside>
 
     <article class="doc-article">
+      {tDoc && (
+        <div class="doc-trilingual-intro">
+          <TrilingualSlide
+            variant="card"
+            titleFr={tDoc.title.fr}
+            titleBm={tDoc.title.bm}
+            titleNko={tDoc.title.nko}
+            fr={`${tDoc.summary.fr} ${EDITORIAL.propositions.docNote.fr}`}
+            bm={`${tDoc.summary.bm} ${EDITORIAL.propositions.docNote.bm}`}
+            nko={`${tDoc.summary.nko} ${EDITORIAL.propositions.docNote.nko}`}
+            label="Résumé de la proposition en trois langues"
+          />
+        </div>
+      )}
       <div class="md-prose" set:html={htmlContent} />
     </article>
   </main>

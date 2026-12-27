@@ -1,32 +1,65 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import TrilingualSlide from '../../components/TrilingualSlide.astro';
 import { KAN_DOCS } from '../../lib/kan-docs';
+import { EDITORIAL } from '../../i18n/editorial';
 ---
 
 <Layout title="Propositions">
   <section class="page-banner">
     <div class="kan-container">
       <h1>Propositions</h1>
-      <p>Nos règles et propositions ouvertes pour l'écriture et la grammaire du bambara au Mali.</p>
+      <div class="banner-slide">
+        <TrilingualSlide
+          variant="banner"
+          fr={EDITORIAL.propositions.bannerSubtitle.fr}
+          bm={EDITORIAL.propositions.bannerSubtitle.bm}
+          nko={EDITORIAL.propositions.bannerSubtitle.nko}
+        />
+      </div>
     </div>
   </section>
 
   <main class="kan-container prop-list-main">
     <div class="prop-grid">
-      {KAN_DOCS.map((doc) => (
-        <a href={`/propositions/${doc.slug}`} class="prop-card">
-          <span class="prop-badge">{doc.badge}</span>
-          <h2>{doc.title}</h2>
-          <p>{doc.summary}</p>
-          <span class="prop-link">Lire la proposition →</span>
-        </a>
-      ))}
+      {KAN_DOCS.map((doc) => {
+        const tDoc = EDITORIAL.docs[doc.slug as keyof typeof EDITORIAL.docs];
+        return (
+          <div class="prop-card">
+            <span class="prop-badge">{doc.badge}</span>
+            {tDoc ? (
+              <TrilingualSlide
+                variant="subtle"
+                titleFr={tDoc.title.fr}
+                titleBm={tDoc.title.bm}
+                titleNko={tDoc.title.nko}
+                fr={tDoc.summary.fr}
+                bm={tDoc.summary.bm}
+                nko={tDoc.summary.nko}
+              />
+            ) : (
+              <>
+                <h2>{doc.title}</h2>
+                <p>{doc.summary}</p>
+              </>
+            )}
+            <a href={`/propositions/${doc.slug}`} class="prop-link">Lire la proposition →</a>
+          </div>
+        );
+      })}
     </div>
 
     <div class="contact-strip">
-      <div>
-        <h3>Une remarque ou une autre proposition ?</h3>
-        <p>Écrivez-nous directement pour discuter d'une règle ou suggérer une amélioration.</p>
+      <div class="contact-strip-text">
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.propositions.contactTitle.fr}
+          titleBm={EDITORIAL.propositions.contactTitle.bm}
+          titleNko={EDITORIAL.propositions.contactTitle.nko}
+          fr={EDITORIAL.propositions.contactBody.fr}
+          bm={EDITORIAL.propositions.contactBody.bm}
+          nko={EDITORIAL.propositions.contactBody.nko}
+        />
       </div>
       <a href="/contact" class="btn-orange">
         Nous contacter
@@ -66,7 +99,7 @@ import { KAN_DOCS } from '../../lib/kan-docs';
 
     @media (max-width: 760px) {
       .prop-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -81,6 +114,8 @@ import { KAN_DOCS } from '../../lib/kan-docs';
       color: var(--kan-text);
       box-shadow: 0 4px 14px rgba(15, 23, 58, 0.04);
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .prop-card:hover {

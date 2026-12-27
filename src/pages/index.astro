@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TrilingualSlide from '../components/TrilingualSlide.astro';
+import { EDITORIAL } from '../i18n/editorial';
 ---
 
 <Layout title="Accueil">
@@ -9,10 +11,15 @@ import Layout from '../layouts/Layout.astro';
       <h1>
         Écrire et traduire le <span class="accent-orange">Bamanankan</span> et <span class="nowrap">le <span class="font-nko accent-orange" dir="rtl">ߒߞߏ</span></span>
       </h1>
-      <p class="hero-lead">
-        Ce portail propose un traducteur, une démarche claire, des règles d'écriture simples
-        et des propositions ouvertes pour l'écriture et la grammaire du bambara au Mali.
-      </p>
+      <div class="hero-lead-wrap">
+        <TrilingualSlide
+          variant="hero"
+          fr={EDITORIAL.home.heroLead.fr}
+          bm={EDITORIAL.home.heroLead.bm}
+          nko={EDITORIAL.home.heroLead.nko}
+          label="Présentation du portail en français, bambara et N'Ko"
+        />
+      </div>
       <div class="hero-cta">
         <a href="/traducteur" class="btn-orange">Ouvrir le Traducteur</a>
         <a href="/demarche" class="btn-outline-light">Comprendre la démarche</a>
@@ -24,9 +31,13 @@ import Layout from '../layouts/Layout.astro';
     <div class="kan-container repo-announce-inner">
       <div class="repo-announce-text">
         <span class="repo-badge">Travail ouvert</span>
-        <p>
-          Les règles linguistiques, scripts de transcodage et données ouvertes sont élaborés publiquement sur GitHub.
-        </p>
+        <TrilingualSlide
+          variant="subtle"
+          fr={EDITORIAL.home.repoAnnounce.fr}
+          bm={EDITORIAL.home.repoAnnounce.bm}
+          nko={EDITORIAL.home.repoAnnounce.nko}
+          label="Annonce du dépôt GitHub en trois langues"
+        />
       </div>
       <a
         href="https://github.com/malihub-digital/kan"

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TrilingualSlide from '../components/TrilingualSlide.astro';
 import { loadProperNouns } from '../lib/kan-python';
+import { EDITORIAL } from '../i18n/editorial';
 
 const entries = await loadProperNouns();
 const categories = Array.from(new Set(entries.map((e) => e.category).filter(Boolean))).sort();
@@ -23,39 +25,15 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
   </section>
 
   <main class="kan-container np-main">
-    <details class="intro-box">
-      <summary class="intro-summary">
-        <span>Comment cette liste est constituée (Français · Bamanankan · ߒߞߏ)</span>
-        <span class="intro-chevron" aria-hidden="true">▾</span>
-      </summary>
-      <div class="intro-body">
-        <div class="intro-grid">
-          <div class="intro-col">
-            <span class="lang-tag">Français</span>
-            <p>
-              Ce répertoire rassemble les noms de villes, de lieux, de pays et de personnes en français,
-              en bambara latin et en N'Ko. Il est construit de façon ouverte à partir des usages du Mali
-              et chacun peut proposer un ajout ou une correction.
-            </p>
-          </div>
-          <div class="intro-col">
-            <span class="lang-tag">Bamanankan</span>
-            <p>
-              Nìn tɔgɔgafe bɛ duguw, yɔrɔw, jamanaw ani mɔgɔw tɔgɔw lajɛ faransɛkan, bamanankan latɛn ni
-              N'Ko na. A dilanna ka kɛɲɛ ni Mali kɔnɔ baarakɛcogo ye, wa bɛɛ bɛ se ka tɔgɔ kura walima
-              ladilikan ci.
-            </p>
-          </div>
-          <div class="intro-col">
-            <span class="lang-tag">ߒߞߏ</span>
-            <p dir="rtl" class="font-nko nko-intro">
-              ߣߌ߲߬ ߕߐߜߐߜߊߝߋ ߓߍ߫ ߘߎߜߎߥߎ߬߸ ߦߐߙߐߥߎ߬߸ ߖߊߡߊߣߊߥߎ߬ ߊ߬ ߣߌ߫ ߡߐߜߐߥߎ߬ ߕߐߜߐߥߎ߬ ߟߊߖߍ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߣߊ.
-              ߊ ߘߌߟߊ߲ߠߊ ߞߊ ߞߍߢߍ ߣߌ ߡߊߟߌ ߞߣߐ߫ ߓߊ߯ߙߊߞߍߗߏߜߏ ߦߋ߫߸ ߥߊ ߓߍ߯ ߓߍ߫ ߛߋ ߞߊ ߕߐߜߐ ߞߎߙߊ ߥߊ߬ߟߌ߬ߡߊ ߟߊߘߌߟߌߞߊ߲ ߗߌ.
-            </p>
-          </div>
-        </div>
-      </div>
-    </details>
+    <div style="margin-bottom: 1.25rem;">
+      <TrilingualSlide
+        variant="card"
+        fr={EDITORIAL.nomsPropres.intro.fr}
+        bm={EDITORIAL.nomsPropres.intro.bm}
+        nko={EDITORIAL.nomsPropres.intro.nko}
+        label="Comment cette liste est constituée (Français, Bamanankan, N'Ko)"
+      />
+    </div>
 
     <div class="np-toolbar">
       <input

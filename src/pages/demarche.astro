@@ -1,12 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TrilingualSlide from '../components/TrilingualSlide.astro';
+import { EDITORIAL } from '../i18n/editorial';
 ---
 
 <Layout title="La démarche">
   <section class="page-banner">
     <div class="kan-container">
       <h1>La démarche</h1>
-      <p>Rendre l'écriture et la traduction du bambara simples, fidèles et accessibles à tous.</p>
+      <div class="banner-slide">
+        <TrilingualSlide
+          variant="banner"
+          fr={EDITORIAL.demarche.bannerSubtitle.fr}
+          bm={EDITORIAL.demarche.bannerSubtitle.bm}
+          nko={EDITORIAL.demarche.bannerSubtitle.nko}
+        />
+      </div>
     </div>
   </section>
 
@@ -14,42 +23,54 @@ import Layout from '../layouts/Layout.astro';
     <div class="steps-grid">
       <article class="pillar-card">
         <span class="pillar-num">1</span>
-        <h2>Écrire le bambara parlé au Mali</h2>
-        <p>
-          Nos règles respectent la langue réellement parlée au Mali, aussi bien en écriture latine
-          avec les tons qu'en écriture N'Ko. L'objectif est qu'un lecteur malien comprenne
-          immédiatement le texte, sans effort artificiel.
-        </p>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.demarche.pillar1Title.fr}
+          titleBm={EDITORIAL.demarche.pillar1Title.bm}
+          titleNko={EDITORIAL.demarche.pillar1Title.nko}
+          fr={EDITORIAL.demarche.pillar1Body.fr}
+          bm={EDITORIAL.demarche.pillar1Body.bm}
+          nko={EDITORIAL.demarche.pillar1Body.nko}
+        />
       </article>
 
       <article class="pillar-card">
         <span class="pillar-num">2</span>
-        <h2>Clarifier avant de traduire</h2>
-        <p>
-          Les textes administratifs ou techniques en français sont souvent longs et indirects.
-          Avant de traduire en bambara, nous réécrivons la phrase en <strong>français explicite</strong> :
-          des phrases courtes, concrètes et directes qui se traduisent naturellement.
-        </p>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.demarche.pillar2Title.fr}
+          titleBm={EDITORIAL.demarche.pillar2Title.bm}
+          titleNko={EDITORIAL.demarche.pillar2Title.nko}
+          fr={EDITORIAL.demarche.pillar2Body.fr}
+          bm={EDITORIAL.demarche.pillar2Body.bm}
+          nko={EDITORIAL.demarche.pillar2Body.nko}
+        />
       </article>
 
       <article class="pillar-card">
         <span class="pillar-num">3</span>
-        <h2>Relier le latin tonal et le N'Ko</h2>
-        <p>
-          Une fois le texte écrit correctement en bambara latin avec les tons, le passage vers le N'Ko
-          (et l'inverse) se fait de façon directe et fiable, en respectant les noms propres et les règles
-          d'écriture.
-        </p>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.demarche.pillar3Title.fr}
+          titleBm={EDITORIAL.demarche.pillar3Title.bm}
+          titleNko={EDITORIAL.demarche.pillar3Title.nko}
+          fr={EDITORIAL.demarche.pillar3Body.fr}
+          bm={EDITORIAL.demarche.pillar3Body.bm}
+          nko={EDITORIAL.demarche.pillar3Body.nko}
+        />
       </article>
 
       <article class="pillar-card">
         <span class="pillar-num">4</span>
-        <h2>Construire ensemble, ouvertement</h2>
-        <p>
-          Toutes nos règles, nos listes de noms propres et nos propositions sont publiées librement sur le dépôt
-          <a href="https://github.com/malihub-digital/kan" target="_blank" rel="noopener" class="inline-link">malihub-digital/kan</a>.
-          Chacun peut les lire, les tester dans le traducteur et proposer des améliorations.
-        </p>
+        <TrilingualSlide
+          variant="subtle"
+          titleFr={EDITORIAL.demarche.pillar4Title.fr}
+          titleBm={EDITORIAL.demarche.pillar4Title.bm}
+          titleNko={EDITORIAL.demarche.pillar4Title.nko}
+          fr={EDITORIAL.demarche.pillar4Body.fr}
+          bm={EDITORIAL.demarche.pillar4Body.bm}
+          nko={EDITORIAL.demarche.pillar4Body.nko}
+        />
       </article>
     </div>
 
@@ -97,7 +118,7 @@ import Layout from '../layouts/Layout.astro';
 
     @media (max-width: 760px) {
       .steps-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -107,6 +128,8 @@ import Layout from '../layouts/Layout.astro';
       border-radius: 16px;
       padding: 1.5rem;
       box-shadow: 0 4px 14px rgba(15, 23, 58, 0.04);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .pillar-num {
