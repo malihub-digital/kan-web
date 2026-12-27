@@ -23,33 +23,39 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
   </section>
 
   <main class="kan-container np-main">
-    <section class="intro-box" aria-label="Présentation du répertoire des noms propres">
-      <div class="intro-grid">
-        <div class="intro-col">
-          <span class="lang-tag">Français</span>
-          <p>
-            Ce répertoire rassemble les noms de villes, de lieux, de pays et de personnes en français,
-            en bambara latin et en N'Ko. Il est construit de façon ouverte à partir des usages du Mali
-            et chacun peut proposer un ajout ou une correction.
-          </p>
-        </div>
-        <div class="intro-col">
-          <span class="lang-tag">Bamanankan</span>
-          <p>
-            Nìn tɔgɔgafe bɛ duguw, yɔrɔw, jamanaw ani mɔgɔw tɔgɔw lajɛ faransɛkan, bamanankan latɛn ni
-            N'Ko na. A dilanna ka kɛɲɛ ni Mali kɔnɔ baarakɛcogo ye, wa bɛɛ bɛ se ka tɔgɔ kura walima
-            ladilikan ci.
-          </p>
-        </div>
-        <div class="intro-col">
-          <span class="lang-tag">ߒߞߏ</span>
-          <p dir="rtl" class="font-nko nko-intro">
-            ߣߌ߲߬ ߕߐߜߐߜߊߝߋ ߓߍ߫ ߘߎߜߎߥߎ߬߸ ߦߐߙߐߥߎ߬߸ ߖߊߡߊߣߊߥߎ߬ ߊ߬ ߣߌ߫ ߡߐߜߐߥߎ߬ ߕߐߜߐߥߎ߬ ߟߊߖߍ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߣߊ.
-            ߊ ߘߌߟߊ߲ߠߊ ߞߊ ߞߍߢߍ ߣߌ ߡߊߟߌ ߞߣߐ߫ ߓߊ߯ߙߊߞߍߗߏߜߏ ߦߋ߫߸ ߥߊ ߓߍ߯ ߓߍ߫ ߛߋ ߞߊ ߕߐߜߐ ߞߎߙߊ ߥߊ߬ߟߌ߬ߡߊ ߟߊߘߌߟߌߞߊ߲ ߗߌ.
-          </p>
+    <details class="intro-box">
+      <summary class="intro-summary">
+        <span>Comment cette liste est constituée (Français · Bamanankan · ߒߞߏ)</span>
+        <span class="intro-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="intro-body">
+        <div class="intro-grid">
+          <div class="intro-col">
+            <span class="lang-tag">Français</span>
+            <p>
+              Ce répertoire rassemble les noms de villes, de lieux, de pays et de personnes en français,
+              en bambara latin et en N'Ko. Il est construit de façon ouverte à partir des usages du Mali
+              et chacun peut proposer un ajout ou une correction.
+            </p>
+          </div>
+          <div class="intro-col">
+            <span class="lang-tag">Bamanankan</span>
+            <p>
+              Nìn tɔgɔgafe bɛ duguw, yɔrɔw, jamanaw ani mɔgɔw tɔgɔw lajɛ faransɛkan, bamanankan latɛn ni
+              N'Ko na. A dilanna ka kɛɲɛ ni Mali kɔnɔ baarakɛcogo ye, wa bɛɛ bɛ se ka tɔgɔ kura walima
+              ladilikan ci.
+            </p>
+          </div>
+          <div class="intro-col">
+            <span class="lang-tag">ߒߞߏ</span>
+            <p dir="rtl" class="font-nko nko-intro">
+              ߣߌ߲߬ ߕߐߜߐߜߊߝߋ ߓߍ߫ ߘߎߜߎߥߎ߬߸ ߦߐߙߐߥߎ߬߸ ߖߊߡߊߣߊߥߎ߬ ߊ߬ ߣߌ߫ ߡߐߜߐߥߎ߬ ߕߐߜߐߥߎ߬ ߟߊߖߍ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߣߊ.
+              ߊ ߘߌߟߊ߲ߠߊ ߞߊ ߞߍߢߍ ߣߌ ߡߊߟߌ ߞߣߐ߫ ߓߊ߯ߙߊߞߍߗߏߜߏ ߦߋ߫߸ ߥߊ ߓߍ߯ ߓߍ߫ ߛߋ ߞߊ ߕߐߜߐ ߞߎߙߊ ߥߊ߬ߟߌ߬ߡߊ ߟߊߘߌߟߌߞߊ߲ ߗߌ.
+            </p>
+          </div>
         </div>
       </div>
-    </section>
+    </details>
 
     <div class="np-toolbar">
       <input
@@ -154,10 +160,43 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     .intro-box {
       background: var(--kan-surface);
       border: 1px solid var(--kan-border);
-      border-radius: 16px;
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 1.35rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
       box-shadow: var(--kan-shadow);
+      overflow: hidden;
+    }
+
+    .intro-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--kan-blue-900);
+      background: var(--kan-blue-50);
+      user-select: none;
+    }
+
+    .intro-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .intro-chevron {
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .intro-box[open] .intro-chevron {
+      transform: rotate(180deg);
+    }
+
+    .intro-body {
+      padding: 1.2rem 1.35rem;
+      border-top: 1px solid var(--kan-border);
     }
 
     .intro-grid {

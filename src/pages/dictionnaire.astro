@@ -26,49 +26,55 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
   </section>
 
   <main class="kan-container dict-main">
-    <section class="intro-box" aria-label="Présentation du dictionnaire">
-      <div class="intro-grid">
-        <div class="intro-col">
-          <span class="lang-tag">Français</span>
-          <p>
-            Ce dictionnaire rassemble des mots issus de lexiques ouverts en français, en bambara latin
-            et en N'Ko. Il est en construction continue : chaque visiteur peut proposer un ajout ou une
-            correction.
-          </p>
+    <details class="intro-box">
+      <summary class="intro-summary">
+        <span>Comment ce dictionnaire est constitué (Français · Bamanankan · ߒߞߏ)</span>
+        <span class="intro-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="intro-body">
+        <div class="intro-grid">
+          <div class="intro-col">
+            <span class="lang-tag">Français</span>
+            <p>
+              Ce dictionnaire rassemble des mots issus de lexiques ouverts en français, en bambara latin
+              et en N'Ko. Il est en construction continue : chaque visiteur peut proposer un ajout ou une
+              correction.
+            </p>
+          </div>
+          <div class="intro-col">
+            <span class="lang-tag">Bamanankan</span>
+            <p>
+              Nìn daɲɛgafe bɛ daɲɛw lajɛ ka bɔ daɲɛgafe dayɛlɛlenw na faransɛkan, bamanankan latɛn ni
+              N'Ko sɛbɛnni na. Ni N'Ko sɛbɛnni bɔra daɲɛgafe sɛbɛnlen kɔnɔ, a bɛ jira ko a sɛmɛntiyalen
+              don. Ni a yɛlɛmana ka bɔ bamanankan latɛn na, a bɛ jira ko a yɛlɛmalen don.
+            </p>
+          </div>
+          <div class="intro-col">
+            <span class="lang-tag">ߒߞߏ</span>
+            <p dir="rtl" class="font-nko nko-intro">
+              ߣߌ߲߬ ߘߊߢߍߜߊߝߋ ߓߍ߫ ߘߊߢߍߥߎ߬ ߟߊߖߍ ߞߊ ߓߐ ߘߊߢߍߜߊߝߋ ߘߊߦߍߟߍߟߋ߲ߥߎ߬ ߣߊ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߣߊ.
+              ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߓߐߙߊ ߘߊߢߍߜߊߝߋ ߛߍߓߍ߲ߟߋ߲ ߞߣߐ߫߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߛߍߡߍ߲ߕߌߦߊߟߋ߲ ߘߏ߲.
+              ߣߌ ߊ ߦߍߟߍߡߊߣߊ ߞߊ ߓߐ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߊ߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߦߍߟߍߡߊߟߋ߲ ߘߏ߲.
+            </p>
+          </div>
         </div>
-        <div class="intro-col">
-          <span class="lang-tag">Bamanankan</span>
-          <p>
-            Nìn daɲɛgafe bɛ daɲɛw lajɛ ka bɔ daɲɛgafe dayɛlɛlenw na faransɛkan, bamanankan latɛn ni
-            N'Ko sɛbɛnni na. Ni N'Ko sɛbɛnni bɔra daɲɛgafe sɛbɛnlen kɔnɔ, a bɛ jira ko a sɛmɛntiyalen
-            don. Ni a yɛlɛmana ka bɔ bamanankan latɛn na, a bɛ jira ko a yɛlɛmalen don.
-          </p>
-        </div>
-        <div class="intro-col">
-          <span class="lang-tag">ߒߞߏ</span>
-          <p dir="rtl" class="font-nko nko-intro">
-            ߣߌ߲߬ ߘߊߢߍߜߊߝߋ ߓߍ߫ ߘߊߢߍߥߎ߬ ߟߊߖߍ ߞߊ ߓߐ ߘߊߢߍߜߊߝߋ ߘߊߦߍߟߍߟߋ߲ߥߎ߬ ߣߊ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߣߊ.
-            ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߓߐߙߊ ߘߊߢߍߜߊߝߋ ߛߍߓߍ߲ߟߋ߲ ߞߣߐ߫߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߛߍߡߍ߲ߕߌߦߊߟߋ߲ ߘߏ߲.
-            ߣߌ ߊ ߦߍߟߍߡߊߣߊ ߞߊ ߓߐ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߊ߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߦߍߟߍߡߊߟߋ߲ ߘߏ߲.
-          </p>
-        </div>
-      </div>
 
-      <div class="legend-bar">
-        <div class="legend-item">
-          <span class="badge-attested">Attesté</span>
-          <span>
-            Écriture N'Ko issue directement d'un dictionnaire ou lexique publié ({stats.attested.toLocaleString('fr-FR')} entrées).
-          </span>
-        </div>
-        <div class="legend-item">
-          <span class="badge-transcoded">Transcodé</span>
-          <span>
-            Écriture N'Ko convertie automatiquement depuis le bambara latin tonal Bamadaba ({stats.transcoded.toLocaleString('fr-FR')} entrées).
-          </span>
+        <div class="legend-bar">
+          <div class="legend-item">
+            <span class="badge-attested">Attesté</span>
+            <span>
+              Écriture N'Ko issue directement d'un dictionnaire ou lexique publié ({stats.attested.toLocaleString('fr-FR')} entrées).
+            </span>
+          </div>
+          <div class="legend-item">
+            <span class="badge-transcoded">Transcodé</span>
+            <span>
+              Écriture N'Ko convertie automatiquement depuis le bambara latin tonal Bamadaba ({stats.transcoded.toLocaleString('fr-FR')} entrées).
+            </span>
+          </div>
         </div>
       </div>
-    </section>
+    </details>
 
     <div class="dict-toolbar">
       <input
@@ -84,11 +90,6 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
         <option value="fr">Français</option>
         <option value="bm">Bambara latin</option>
         <option value="nko">N'Ko</option>
-      </select>
-      <select id="dict-nko" class="dict-select" aria-label="Filtrer par écriture N'Ko">
-        <option value="all">Toutes les entrées</option>
-        <option value="has_nko">Avec N'Ko</option>
-        <option value="attested">N'Ko attesté uniquement</option>
       </select>
       <span id="dict-status" class="dict-count">Aperçu initial</span>
     </div>
@@ -209,10 +210,43 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
     .intro-box {
       background: var(--kan-surface);
       border: 1px solid var(--kan-border);
-      border-radius: 16px;
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 1.35rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
       box-shadow: var(--kan-shadow);
+      overflow: hidden;
+    }
+
+    .intro-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--kan-blue-900);
+      background: var(--kan-blue-50);
+      user-select: none;
+    }
+
+    .intro-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .intro-chevron {
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .intro-box[open] .intro-chevron {
+      transform: rotate(180deg);
+    }
+
+    .intro-body {
+      padding: 1.2rem 1.35rem;
+      border-top: 1px solid var(--kan-border);
     }
 
     .intro-grid {
@@ -486,7 +520,6 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
   <script>
     const searchEl = document.getElementById('dict-search') as HTMLInputElement;
     const langEl = document.getElementById('dict-lang') as HTMLSelectElement;
-    const nkoEl = document.getElementById('dict-nko') as HTMLSelectElement;
     const statusEl = document.getElementById('dict-status') as HTMLSpanElement;
     const tbody = document.getElementById('dict-tbody') as HTMLTableSectionElement;
     const emptyEl = document.getElementById('dict-empty') as HTMLDivElement;
@@ -553,7 +586,6 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
 
       const q = searchEl.value.trim();
       const lang = langEl.value;
-      const nko = nkoEl.value;
 
       if (!append) {
         currentOffset = 0;
@@ -563,7 +595,6 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
       const params = new URLSearchParams({
         q,
         lang,
-        nko,
         limit: String(PAGE_SIZE),
         offset: String(currentOffset),
       });
@@ -612,7 +643,6 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
 
     searchEl.addEventListener('input', scheduleSearch);
     langEl.addEventListener('change', () => fetchResults(false));
-    nkoEl.addEventListener('change', () => fetchResults(false));
     moreBtn.addEventListener('click', () => {
       currentOffset += PAGE_SIZE;
       fetchResults(true);
