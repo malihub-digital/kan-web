@@ -159,10 +159,6 @@ const navItems = [
         z-index: 30;
       }
 
-      .ml-header .ml-flag {
-        display: flex !important;
-      }
-
       .ml-header .site-title {
         color: var(--kan-text) !important;
         display: inline-flex;
@@ -325,18 +321,18 @@ const navItems = [
         <div class="kan-container">
           <div class="header-top">
             <a href="/" class="brand-block">
-              <div class="ml-flag" aria-hidden="true">
-                <span class="green"></span>
-                <span class="yellow"></span>
-                <span class="red"></span>
-              </div>
               <div class="brand-text">
-                <span class="brand-title">Malihub Digital</span>
+                <span class="brand-title">RÉPUBLIQUE DU MALI</span>
                 <div class="site-title-wrapper">
                   <span class="site-title">
-                    <span>KAN</span>
+                    <span>Kan</span>
                     <span class="brand-nko font-nko" dir="rtl">ߞߊ߲</span>
                   </span>
+                  <div class="ml-tricolor-bar" aria-hidden="true">
+                    <span class="green"></span>
+                    <span class="yellow"></span>
+                    <span class="red"></span>
+                  </div>
                 </div>
               </div>
             </a>
@@ -381,16 +377,22 @@ const navItems = [
         <div class="kan-container">
           <div class="footer-grid">
             <div>
-              <div class="footer-brand-row">
-                <div class="ml-flag" aria-hidden="true">
-                  <span class="green"></span>
-                  <span class="yellow"></span>
-                  <span class="red"></span>
+              <div class="footer-brand-block" style="margin-bottom: 0.85rem;">
+                <span style="display:block;font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--kan-muted);text-transform:uppercase;">RÉPUBLIQUE DU MALI</span>
+                <div style="display:inline-flex;flex-direction:column;align-items:flex-start;margin-top:4px;">
+                  <span style="font-size:18px;font-weight:800;color:var(--kan-text);display:inline-flex;align-items:center;gap:0.4rem;">
+                    <span>Kan</span>
+                    <span class="brand-nko font-nko" dir="rtl" style="font-size:1.1rem;">ߞߊ߲</span>
+                  </span>
+                  <div class="ml-tricolor-bar" aria-hidden="true">
+                    <span class="green"></span>
+                    <span class="yellow"></span>
+                    <span class="red"></span>
+                  </div>
                 </div>
-                <p class="footer-col-title" style="margin: 0;">KAN · Malihub Digital</p>
               </div>
               <p class="footer-desc">
-                Portail ouvert dédié au Bamanankan, au N'Ko du Mali et au Français explicite.
+                Portail ouvert dédié au Bamanankan et au N'Ko du Mali.
               </p>
             </div>
 
