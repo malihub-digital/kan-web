@@ -208,7 +208,13 @@ const navItems = [
         align-items: center;
         gap: 0.25rem;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
         padding: 0.45rem 0;
+      }
+
+      .ml-nav-list::-webkit-scrollbar {
+        display: none;
       }
 
       .ml-nav-item {
@@ -216,10 +222,33 @@ const navItems = [
         text-decoration: none;
         font-size: 0.9rem;
         font-weight: 600;
-        padding: 0.5rem 0.9rem;
+        padding: 0.55rem 0.9rem;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
         border-radius: 8px;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: color 0.15s ease, background 0.15s ease;
+      }
+
+      @media (max-width: 640px) {
+        .ml-header .header-top {
+          gap: 0.75rem;
+          padding: 0.75rem 0;
+        }
+        .ml-header .site-title {
+          font-size: 18px !important;
+        }
+        .theme-toggle,
+        .portal-logout {
+          padding: 0.4rem 0.65rem;
+          font-size: 0.8rem;
+        }
+        .ml-nav-item {
+          font-size: 0.86rem;
+          padding: 0.5rem 0.75rem;
+        }
       }
 
       .ml-nav-item:hover {
