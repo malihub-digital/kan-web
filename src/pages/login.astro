@@ -1,0 +1,200 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SESSION_COOKIE_NAME, verifySessionToken } from '../lib/auth';
+
+const token = Astro.cookies.get(SESSION_COOKIE_NAME)?.value;
+if (verifySessionToken(token)) {
+  return Astro.redirect('/');
+}
+---
+
+<Layout title="Connexion">
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-badge">KAN · ߞߊ߲</span>
+        <h1>Bac à sable privé</h1>
+        <p>Traducteur Bamanankan, N'Ko &amp; Français explicite — Malihub Digital</p>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="username">Identifiant administrateur</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value="admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            required
+            autofocus
+          />
+        </div>
+
+        <div id="login-error" class="error-box" hidden></div>
+
+        <button type="submit" id="login-btn" class="btn-primary">
+          Se connecter
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <style>
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: #e8f8ec;
+      color: var(--kan-primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .login-brand h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+    }
+
+    .login-brand p {
+      margin: 0;
+      color: var(--kan-muted);
+      font-size: 0.92rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field input {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--kan-border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--kan-primary);
+      box-shadow: 0 0 0 3px rgba(20, 181, 58, 0.15);
+    }
+
+    .error-box {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      margin-top: 0.4rem;
+      background: var(--kan-primary-dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #0b6f22;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  </style>
+
+  <script>
+    const form = document.getElementById('login-form') as HTMLFormElement;
+    const errorBox = document.getElementById('login-error') as HTMLDivElement;
+    const btn = document.getElementById('login-btn') as HTMLButtonElement;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Connexion…';
+
+      const formData = new FormData(form);
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: formData.get('username'),
+            password: formData.get('password'),
+          }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          window.location.href = '/';
+          return;
+        }
+        errorBox.textContent = data.error || 'Identifiants invalides.';
+        errorBox.hidden = false;
+      } catch {
+        errorBox.textContent = 'Erreur réseau. Veuillez réessayer.';
+        errorBox.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Se connecter';
+      }
+    });
+  </script>
+</Layout>
