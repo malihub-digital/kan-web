@@ -4,6 +4,34 @@ import { getDictionaryStats, searchDictionary } from '../lib/dictionary-db';
 
 const stats = getDictionaryStats();
 const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
+
+const POS_INFO: Record<string, { label: string; desc: string }> = {
+  n: { label: 'nom', desc: 'Nom commun (personne, objet, lieu, idée)' },
+  v: { label: 'verbe', desc: 'Action ou état' },
+  adj: { label: 'adjectif', desc: 'Qualifie un nom' },
+  adv: { label: 'adverbe', desc: 'Précise un verbe ou une phrase' },
+  'adv.p': { label: 'adverbe', desc: 'Adverbe de phrase' },
+  intj: { label: 'interjection', desc: 'Exclamation ou formule orale (ex. ah !, oui)' },
+  ptcp: { label: 'participe', desc: 'Forme dérivée d’un verbe' },
+  onomat: { label: 'onomatopée', desc: 'Mot imitant un son ou un mouvement' },
+  pp: { label: 'postposition', desc: 'Mot placé après un nom (ex. kɔ́nɔ, lá)' },
+  vq: { label: 'verbe qual.', desc: 'Verbe qualitatif exprimant une qualité' },
+  conj: { label: 'conjonction', desc: 'Mot de liaison entre deux éléments' },
+  'n.prop': { label: 'nom propre', desc: 'Nom de lieu, de peuple ou de personne' },
+  mrph: { label: 'morphème', desc: 'Élément grammatical (préfixe ou suffixe)' },
+  prt: { label: 'particule', desc: 'Petit mot invariable qui nuance la phrase' },
+  prn: { label: 'pronom', desc: 'Remplace un nom' },
+  pers: { label: 'pronom', desc: 'Pronom personnel (je, tu, il, nous…)' },
+  dtm: { label: 'déterminant', desc: 'Accompagne et précise un nom' },
+  pm: { label: 'marqueur', desc: 'Marqueur de temps ou de mode (ex. bɛ́, kà)' },
+  num: { label: 'nombre', desc: 'Chiffre ou numéral' },
+  prep: { label: 'préposition', desc: 'Mot introduisant un complément' },
+};
+
+function formatPos(pos: string): { label: string; desc: string } | null {
+  if (!pos) return null;
+  return POS_INFO[pos] || { label: pos, desc: 'Catégorie grammaticale' };
+}
 ---
 
 <Layout title="Dictionnaire">
@@ -73,6 +101,19 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
             </span>
           </div>
         </div>
+
+        <div class="pos-legend">
+          <span class="pos-legend-title">Repères grammaticaux :</span>
+          <span><strong>nom</strong> (nom commun)</span>
+          <span><strong>verbe</strong> (action ou état)</span>
+          <span><strong>adjectif</strong> (qualité)</span>
+          <span><strong>adverbe</strong> (précision)</span>
+          <span><strong>interjection</strong> (exclamation, ex. ah !)</span>
+          <span><strong>postposition</strong> (ex. kɔ́nɔ, lá)</span>
+          <span><strong>pronom</strong> (je, tu, il…)</span>
+          <span><strong>marqueur</strong> (temps/mode, ex. bɛ́)</span>
+          <span><strong>particule</strong> (nuance de phrase)</span>
+        </div>
       </div>
     </details>
 
@@ -107,12 +148,18 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
             </tr>
           </thead>
           <tbody id="dict-tbody">
-            {initial.entries.map((e) => (
+            {initial.entries.map((e) => {
+              const posInfo = formatPos(e.pos);
+              return (
               <tr>
                 <td>
                   <div class="bm-cell">
                     <strong>{e.bm_tonal}</strong>
-                    {e.pos && <span class="pos-tag">{e.pos}</span>}
+                    {posInfo && (
+                      <span class="pos-tag" title={posInfo.desc}>
+                        {posInfo.label}
+                      </span>
+                    )}
                   </div>
                 </td>
                 <td>{e.fr || '—'}</td>
@@ -139,7 +186,8 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
                   </div>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -301,6 +349,22 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
       display: flex;
       align-items: center;
       gap: 0.5rem;
+    }
+
+    .pos-legend {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--kan-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--kan-muted);
+    }
+
+    .pos-legend-title {
+      font-weight: 700;
+      color: var(--kan-blue-900);
     }
 
     .badge-attested {
@@ -548,19 +612,32 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
           ? '<span class="badge-transcoded">Transcodé</span>'
           : '<span class="badge-none">—</span>';
 
-      const posLabels: Record<string, string> = {
-        n: 'nom',
-        v: 'verbe',
-        adj: 'adj.',
-        adv: 'adv.',
-        pp: 'postp.',
-        conj: 'conj.',
-        pers: 'pron.',
-        intj: 'interj.',
-        num: 'num.',
+      const posInfoMap: Record<string, { label: string; desc: string }> = {
+        n: { label: 'nom', desc: 'Nom commun (personne, objet, lieu, idée)' },
+        v: { label: 'verbe', desc: 'Action ou état' },
+        adj: { label: 'adjectif', desc: 'Qualifie un nom' },
+        adv: { label: 'adverbe', desc: 'Précise un verbe ou une phrase' },
+        'adv.p': { label: 'adverbe', desc: 'Adverbe de phrase' },
+        intj: { label: 'interjection', desc: 'Exclamation ou formule orale' },
+        ptcp: { label: 'participe', desc: 'Forme dérivée d’un verbe' },
+        onomat: { label: 'onomatopée', desc: 'Mot imitant un son ou un mouvement' },
+        pp: { label: 'postposition', desc: 'Mot placé après un nom (ex. kɔ́nɔ, lá)' },
+        vq: { label: 'verbe qual.', desc: 'Verbe qualitatif exprimant une qualité' },
+        conj: { label: 'conjonction', desc: 'Mot de liaison entre deux éléments' },
+        'n.prop': { label: 'nom propre', desc: 'Nom de lieu, de peuple ou de personne' },
+        mrph: { label: 'morphème', desc: 'Élément grammatical (préfixe ou suffixe)' },
+        prt: { label: 'particule', desc: 'Petit mot invariable qui nuance la phrase' },
+        prn: { label: 'pronom', desc: 'Remplace un nom' },
+        pers: { label: 'pronom', desc: 'Pronom personnel (je, tu, il, nous…)' },
+        dtm: { label: 'déterminant', desc: 'Accompagne et précise un nom' },
+        pm: { label: 'marqueur', desc: 'Marqueur de temps ou de mode (ex. bɛ́, kà)' },
+        num: { label: 'nombre', desc: 'Chiffre ou numéral' },
+        prep: { label: 'préposition', desc: 'Mot introduisant un complément' },
       };
-      const posLabel = e.pos ? posLabels[e.pos] || e.pos : '';
-      const posHtml = posLabel ? `<span class="pos-tag">${esc(posLabel)}</span>` : '';
+      const posInfo = e.pos ? posInfoMap[e.pos] || { label: e.pos, desc: 'Catégorie grammaticale' } : null;
+      const posHtml = posInfo
+        ? `<span class="pos-tag" title="${esc(posInfo.desc)}">${esc(posInfo.label)}</span>`
+        : '';
       const nkoHtml = e.nko
         ? `<span dir="rtl" class="font-nko nko-text">${esc(e.nko)}</span>`
         : '—';
