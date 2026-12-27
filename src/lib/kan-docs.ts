@@ -14,30 +14,30 @@ export const KAN_DOCS: KanDocMeta[] = [
   {
     slug: 'norme-bamanankan-nko',
     file: 'docs/norme-bamanankan-nko.md',
-    title: "Écrire le bambara en N'Ko (Mali)",
-    summary: "Règles de grammaire, marques verbales, pluriel -ߥߎ߬, consonnes et bonnes pratiques pour écrire le bambara du Mali en N'Ko.",
+    title: "Écrire le bambara du Mali en N'Ko",
+    summary: "Proposition ouverte pour écrire le N'Ko selon l'usage courant du Mali : grammaire, pronoms, pluriel en -ߥߎ߬ et vocabulaire naturel.",
     badge: "N'Ko Mali",
   },
   {
     slug: 'synthese-orthographe-tonale',
     file: 'docs/synthese-orthographe-tonale.md',
     title: 'Écrire le bambara latin avec les tons',
-    summary: "Guide d'écriture du bambara en alphabet latin : voyelles longues, nasalité et notation claire des tons.",
+    summary: "Proposition simple pour noter les tons du bambara en alphabet latin, lever les ambiguïtés et faciliter la lecture.",
     badge: 'Bambara latin',
   },
   {
     slug: 'proposition-noms-propres-nko',
     file: 'docs/proposition-noms-propres-nko.md',
-    title: "Écrire les noms propres en N'Ko",
-    summary: "Conventions pour écrire les noms de villes, de personnes et d'institutions en N'Ko, avec marquage optionnel par apostrophes.",
+    title: "Marquer les noms propres en N'Ko",
+    summary: "Proposition facultative pour distinguer les noms de personnes, de villes et de pays en N'Ko avec des guillemets simples droits.",
     badge: 'Noms propres',
   },
   {
     slug: 'noms-propres-autres-langues',
     file: 'docs/noms-propres-autres-langues.md',
-    title: "Les noms propres dans d'autres écritures",
-    summary: "Comparaison internationale sur la façon d'écrire et de repérer les noms propres dans les écritures non latines.",
-    badge: 'Référence',
+    title: 'Les noms propres sans majuscules',
+    summary: "Tour d'horizon de la manière dont l'arabe, le chinois, le japonais ou le coréen repèrent les noms propres sans majuscules.",
+    badge: 'Comparaison',
   },
 ];
 
