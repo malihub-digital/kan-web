@@ -53,15 +53,29 @@ function escapeHtml(s: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function isMostlyNko(text: string): boolean {
+  const nko = (text.match(/[\u07C0-\u07FF]/g) || []).length;
+  const latin = (text.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+  return nko >= 4 && nko > latin;
+}
+
 function renderInline(text: string): string {
-  return escapeHtml(text)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
+  const codeSlots: string[] = [];
+  const withPlaceholders = text.replace(/`([^`]+)`/g, (_m, code) => {
+    const idx = codeSlots.length;
+    codeSlots.push(`<code>${escapeHtml(code)}</code>`);
+    return `@@CODE${idx}@@`;
+  });
+
+  const formatted = escapeHtml(withPlaceholders)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  return formatted.replace(/@@CODE(\d+)@@/g, (_m, i) => codeSlots[Number(i)] || '');
 }
 
 /**
- * Convertisseur Markdown léger (titres, paragraphes, listes, tableaux, citations, code)
+ * Convertisseur Markdown léger (titres, paragraphes, listes, tableaux, citations, code, N'Ko RTL)
  * sans dépendance externe.
  */
 export function simpleMarkdownToHtml(md: string): string {
@@ -70,6 +84,8 @@ export function simpleMarkdownToHtml(md: string): string {
   let inList = false;
   let inCode = false;
   let inTable = false;
+  let inQuote = false;
+  let quoteLines: string[] = [];
 
   const closeList = () => {
     if (inList) {
@@ -83,6 +99,20 @@ export function simpleMarkdownToHtml(md: string): string {
       inTable = false;
     }
   };
+  const closeQuote = () => {
+    if (inQuote) {
+      const paragraphs = quoteLines
+        .join('\n')
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p>${renderInline(p.replace(/\n/g, ' '))}</p>`)
+        .join('');
+      out.push(`<blockquote>${paragraphs}</blockquote>`);
+      inQuote = false;
+      quoteLines = [];
+    }
+  };
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -90,6 +120,7 @@ export function simpleMarkdownToHtml(md: string): string {
     if (line.trim().startsWith('```')) {
       closeList();
       closeTable();
+      closeQuote();
       if (!inCode) {
         inCode = true;
         out.push('<pre><code>');
@@ -105,9 +136,16 @@ export function simpleMarkdownToHtml(md: string): string {
     }
 
     const trimmed = line.trim();
+
+    // Ignorer les balises <br> isolées
+    if (/^<br\s*\/?>$/i.test(trimmed)) {
+      continue;
+    }
+
     if (!trimmed) {
       closeList();
       closeTable();
+      closeQuote();
       continue;
     }
 
@@ -115,8 +153,20 @@ export function simpleMarkdownToHtml(md: string): string {
     if (/^---+$/.test(trimmed)) {
       closeList();
       closeTable();
+      closeQuote();
       out.push('<hr />');
       continue;
+    }
+
+    // Blockquote (groupé)
+    if (trimmed === '>' || trimmed.startsWith('> ')) {
+      closeList();
+      closeTable();
+      inQuote = true;
+      quoteLines.push(trimmed === '>' ? '' : trimmed.slice(2));
+      continue;
+    } else {
+      closeQuote();
     }
 
     // Headings
@@ -125,15 +175,9 @@ export function simpleMarkdownToHtml(md: string): string {
       closeList();
       closeTable();
       const level = hMatch[1].length;
-      out.push(`<h${level}>${renderInline(hMatch[2])}</h${level}>`);
-      continue;
-    }
-
-    // Blockquote
-    if (trimmed.startsWith('> ')) {
-      closeList();
-      closeTable();
-      out.push(`<blockquote>${renderInline(trimmed.slice(2))}</blockquote>`);
+      const content = hMatch[2];
+      const nkoAttr = isMostlyNko(content) ? ' dir="rtl" class="font-nko"' : '';
+      out.push(`<h${level}${nkoAttr}>${renderInline(content)}</h${level}>`);
       continue;
     }
 
@@ -145,7 +189,7 @@ export function simpleMarkdownToHtml(md: string): string {
         .split('|')
         .map((c) => c.trim());
       if (cells.every((c) => /^:?-+:?$/.test(c))) {
-        continue; // separator row
+        continue;
       }
       if (!inTable) {
         inTable = true;
@@ -153,30 +197,50 @@ export function simpleMarkdownToHtml(md: string): string {
         out.push(cells.map((c) => `<th>${renderInline(c)}</th>`).join(''));
         out.push('</tr></thead><tbody>');
       } else {
-        out.push('<tr>' + cells.map((c) => `<td>${renderInline(c)}</td>`).join('') + '</tr>');
+        out.push(
+          '<tr>' +
+            cells
+              .map((c) => {
+                const attr = isMostlyNko(c) ? ' dir="rtl" class="font-nko"' : '';
+                return `<td${attr}>${renderInline(c)}</td>`;
+              })
+              .join('') +
+            '</tr>'
+        );
       }
       continue;
     } else {
       closeTable();
     }
 
-    // Unordered list
+    // Unordered list (inclut les sous-puces indentées)
     if (/^[-*]\s+/.test(trimmed)) {
       if (!inList) {
         inList = true;
         out.push('<ul>');
       }
-      out.push(`<li>${renderInline(trimmed.replace(/^[-*]\s+/, ''))}</li>`);
+      const itemText = trimmed.replace(/^[-*]\s+/, '');
+      out.push(`<li>${renderInline(itemText)}</li>`);
+      continue;
+    } else if (inList && /^\s{2,}/.test(line)) {
+      // Ligne de continuation indentée dans le dernier <li>
+      const last = out.pop() || '<li></li>';
+      const nkoSpan = isMostlyNko(trimmed)
+        ? `<span dir="rtl" class="font-nko" style="display:block;">${renderInline(trimmed)}</span>`
+        : `<span style="display:block;margin-top:0.2rem;">${renderInline(trimmed)}</span>`;
+      out.push(last.replace(/<\/li>$/, `${nkoSpan}</li>`));
       continue;
     } else {
       closeList();
     }
 
-    out.push(`<p>${renderInline(trimmed)}</p>`);
+    const nkoAttr = isMostlyNko(trimmed) ? ' dir="rtl" class="font-nko"' : '';
+    out.push(`<p${nkoAttr}>${renderInline(trimmed)}</p>`);
   }
 
   closeList();
   closeTable();
+  closeQuote();
   if (inCode) out.push('</code></pre>');
 
   return out.join('\n');
