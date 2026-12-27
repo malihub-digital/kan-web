@@ -17,9 +17,9 @@ RUN git clone --depth 1 https://github.com/malihub-digital/kan.git /app/kan \
 COPY package*.json ./
 RUN npm install --legacy-peer-deps
 
-# Code source et build Astro SSR
+# Code source, décompression du dictionnaire et build Astro SSR
 COPY . .
-RUN npm run build
+RUN gunzip -kf /app/data/dictionary.sqlite.gz && npm run build
 
 ENV HOST=0.0.0.0
 ENV PORT=3000
