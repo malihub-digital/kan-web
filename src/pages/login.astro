@@ -11,10 +11,14 @@ if (verifySessionToken(token)) {
 <Layout title="Connexion">
   <main class="login-wrap">
     <div class="login-card">
-      <div class="login-brand">
-        <span class="brand-badge">KAN · ߞߊ߲</span>
-        <h1>Bac à sable privé</h1>
-        <p>Traducteur Bamanankan, N'Ko &amp; Français explicite — Malihub Digital</p>
+      <div class="login-hero">
+        <div class="login-emblem">
+          <span class="emblem-latin">KAN</span>
+          <span class="emblem-sep" aria-hidden="true">·</span>
+          <span class="emblem-nko font-nko" dir="rtl">ߞߊ߲</span>
+        </div>
+        <h1>Atelier linguistique privé</h1>
+        <p>Traducteur Bamanankan, N'Ko &amp; Français explicite</p>
       </div>
 
       <form id="login-form" class="login-form">
@@ -37,17 +41,21 @@ if (verifySessionToken(token)) {
             name="password"
             type="password"
             autocomplete="current-password"
-            placeholder="••••••••••••"
+            placeholder="Saisissez le mot de passe d'accès"
             required
             autofocus
           />
         </div>
 
-        <div id="login-error" class="error-box" hidden></div>
+        <div id="login-error" class="error-box" hidden role="alert"></div>
 
-        <button type="submit" id="login-btn" class="btn-primary">
-          Se connecter
+        <button type="submit" id="login-btn" class="btn-submit">
+          Accéder au bac à sable
         </button>
+
+        <p class="login-foot">
+          Malihub Digital · Design System Mali (DSML)
+        </p>
       </form>
     </div>
   </main>
@@ -63,100 +71,145 @@ if (verifySessionToken(token)) {
 
     .login-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--kan-surface);
       border: 1px solid var(--kan-border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--kan-shadow);
     }
 
-    .login-brand {
+    .login-hero {
+      background: var(--kan-hero-gradient);
+      color: #ffffff;
+      padding: 2rem 1.75rem 1.75rem;
       text-align: center;
-      margin-bottom: 1.75rem;
+      position: relative;
     }
 
-    .brand-badge {
-      display: inline-block;
-      background: #e8f8ec;
-      color: var(--kan-primary-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      padding: 0.3rem 0.75rem;
+    .login-hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--kan-gold), var(--kan-ocre), var(--kan-gold));
+    }
+
+    .login-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      padding: 0.3rem 1rem;
+      margin-bottom: 0.9rem;
     }
 
-    .login-brand h1 {
-      margin: 0 0 0.4rem;
-      font-size: 1.5rem;
-    }
-
-    .login-brand p {
-      margin: 0;
-      color: var(--kan-muted);
+    .emblem-latin {
+      font-weight: 800;
+      letter-spacing: 0.08em;
       font-size: 0.92rem;
     }
 
+    .emblem-sep {
+      color: var(--kan-gold);
+    }
+
+    .emblem-nko {
+      color: var(--kan-gold);
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .login-hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .login-hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
     .login-form {
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1.15rem;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .field label {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      color: var(--kan-text);
     }
 
     .field input {
-      padding: 0.7rem 0.85rem;
-      border: 1px solid var(--kan-border);
-      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--kan-border-strong);
+      border-radius: 10px;
       font-size: 1rem;
-      outline: none;
+      background: var(--kan-surface-warm);
+      color: var(--kan-text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .field input:focus {
-      border-color: var(--kan-primary);
-      box-shadow: 0 0 0 3px rgba(20, 181, 58, 0.15);
+      background: #ffffff;
+      border-color: var(--kan-green);
+      box-shadow: 0 0 0 3px rgba(10, 100, 40, 0.14);
+      outline: none;
     }
 
     .error-box {
       background: #fef2f2;
-      color: #b91c1c;
+      color: #991b1b;
       border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
     }
 
-    .btn-primary {
-      margin-top: 0.4rem;
-      background: var(--kan-primary-dark);
-      color: #fff;
+    .btn-submit {
+      margin-top: 0.35rem;
+      background: var(--kan-btn-gradient);
+      color: #ffffff;
       border: none;
-      border-radius: 8px;
-      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(8, 80, 32, 0.22);
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .btn-primary:hover {
-      background: #0b6f22;
+    .btn-submit:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
+    .btn-submit:disabled {
+      opacity: 0.65;
       cursor: wait;
+      transform: none;
+    }
+
+    .login-foot {
+      margin: 0.25rem 0 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--kan-muted);
     }
   </style>
 
@@ -193,7 +246,7 @@ if (verifySessionToken(token)) {
         errorBox.hidden = false;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Se connecter';
+        btn.textContent = 'Accéder au bac à sable';
       }
     });
   </script>
