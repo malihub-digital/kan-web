@@ -109,27 +109,33 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
             {initial.entries.map((e) => (
               <tr>
                 <td>
-                  <strong>{e.bm_tonal}</strong>
-                  {e.pos && <span class="pos-tag">{e.pos}</span>}
+                  <div class="bm-cell">
+                    <strong>{e.bm_tonal}</strong>
+                    {e.pos && <span class="pos-tag">{e.pos}</span>}
+                  </div>
                 </td>
                 <td>{e.fr || '—'}</td>
-                <td dir="rtl" class="font-nko nko-cell">{e.nko || '—'}</td>
+                <td class="nko-td">
+                  {e.nko ? <span dir="rtl" class="font-nko nko-text">{e.nko}</span> : '—'}
+                </td>
                 <td>
                   {e.nko_status === 'attested' && <span class="badge-attested">Attesté</span>}
                   {e.nko_status === 'transcoded' && <span class="badge-transcoded">Transcodé</span>}
                   {e.nko_status === 'none' && <span class="badge-none">—</span>}
                 </td>
-                <td class="copy-cell">
-                  {e.bm_tonal && (
-                    <button type="button" class="copy-btn" data-copy={e.bm_tonal}>
-                      Latin
-                    </button>
-                  )}
-                  {e.nko && (
-                    <button type="button" class="copy-btn" data-copy={e.nko}>
-                      N'Ko
-                    </button>
-                  )}
+                <td>
+                  <div class="copy-cell">
+                    {e.bm_tonal && (
+                      <button type="button" class="copy-btn" data-copy={e.bm_tonal}>
+                        Latin
+                      </button>
+                    )}
+                    {e.nko && (
+                      <button type="button" class="copy-btn" data-copy={e.nko}>
+                        N'Ko
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -310,7 +316,7 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
     }
 
     .dict-select {
-      padding: 0.72rem 0.9rem;
+      padding: 0.72rem 2.2rem 0.72rem 1rem;
       border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 0.9rem;
@@ -346,58 +352,98 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
 
     .dict-table th {
       text-align: left;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1.25rem;
       background: var(--kan-blue-50);
       color: var(--kan-blue-900);
       font-size: 0.86rem;
       border-bottom: 1px solid var(--kan-border);
+      white-space: nowrap;
     }
 
-    .dict-table td {
-      padding: 0.72rem 1rem;
+    .dict-table :global(td) {
+      padding: 0.85rem 1.25rem;
       border-bottom: 1px solid var(--kan-border);
       font-size: 0.94rem;
       vertical-align: middle;
     }
 
-    .dict-table tr:hover td {
+    .dict-table :global(tr:hover td) {
       background: var(--kan-orange-50);
     }
 
-    .pos-tag {
-      margin-left: 0.4rem;
-      font-size: 0.74rem;
+    .dict-table :global(.bm-cell) {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .dict-table :global(.pos-tag) {
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--kan-muted);
       background: var(--kan-surface-soft);
       border: 1px solid var(--kan-border);
-      padding: 0.08rem 0.4rem;
-      border-radius: 6px;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
     }
 
-    .nko-cell {
-      font-size: 1.25rem;
+    .dict-table :global(.nko-td) {
+      text-align: left;
+    }
+
+    .dict-table :global(.nko-text) {
+      display: inline-block;
+      font-size: 1.3rem;
       line-height: 1.6;
       color: var(--kan-text);
     }
 
-    .copy-cell {
+    .dict-table :global(.badge-attested) {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
       white-space: nowrap;
-      display: flex;
-      gap: 0.35rem;
     }
 
-    .copy-btn {
+    .dict-table :global(.badge-transcoded) {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dict-table :global(.badge-none) {
+      color: var(--kan-muted);
+      font-size: 0.82rem;
+    }
+
+    .dict-table :global(.copy-cell) {
+      white-space: nowrap;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dict-table :global(.copy-btn) {
       background: var(--kan-surface-elevated);
       border: 1px solid var(--kan-border-strong);
       color: var(--kan-blue-800);
       border-radius: 8px;
-      padding: 0.3rem 0.62rem;
+      padding: 0.34rem 0.7rem;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .copy-btn:hover {
+    .dict-table :global(.copy-btn:hover) {
       border-color: var(--kan-orange-500);
       color: var(--kan-orange-600);
       background: var(--kan-orange-50);
@@ -469,7 +515,22 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
           ? '<span class="badge-transcoded">Transcodé</span>'
           : '<span class="badge-none">—</span>';
 
-      const posHtml = e.pos ? `<span class="pos-tag">${esc(e.pos)}</span>` : '';
+      const posLabels: Record<string, string> = {
+        n: 'nom',
+        v: 'verbe',
+        adj: 'adj.',
+        adv: 'adv.',
+        pp: 'postp.',
+        conj: 'conj.',
+        pers: 'pron.',
+        intj: 'interj.',
+        num: 'num.',
+      };
+      const posLabel = e.pos ? posLabels[e.pos] || e.pos : '';
+      const posHtml = posLabel ? `<span class="pos-tag">${esc(posLabel)}</span>` : '';
+      const nkoHtml = e.nko
+        ? `<span dir="rtl" class="font-nko nko-text">${esc(e.nko)}</span>`
+        : '—';
       const copyLatin = e.bm_tonal
         ? `<button type="button" class="copy-btn" data-copy="${esc(e.bm_tonal)}">Latin</button>`
         : '';
@@ -478,11 +539,11 @@ const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
         : '';
 
       return `<tr>
-        <td><strong>${esc(e.bm_tonal || '—')}</strong>${posHtml}</td>
+        <td><div class="bm-cell"><strong>${esc(e.bm_tonal || '—')}</strong>${posHtml}</div></td>
         <td>${esc(e.fr || '—')}</td>
-        <td dir="rtl" class="font-nko nko-cell">${esc(e.nko || '—')}</td>
+        <td class="nko-td">${nkoHtml}</td>
         <td>${badge}</td>
-        <td class="copy-cell">${copyLatin}${copyNko}</td>
+        <td><div class="copy-cell">${copyLatin}${copyNko}</div></td>
       </tr>`;
     }
 

@@ -88,15 +88,17 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
               >
                 <td><strong>{e.french}</strong></td>
                 <td>{e.bambara}</td>
-                <td dir="rtl" class="font-nko nko-cell">{e.nko}</td>
+                <td class="nko-td"><span dir="rtl" class="font-nko nko-text">{e.nko}</span></td>
                 <td><span class="cat-pill">{e.category || 'général'}</span></td>
-                <td class="copy-cell">
-                  <button type="button" class="copy-btn" data-copy={e.bambara}>
-                    Latin
-                  </button>
-                  <button type="button" class="copy-btn" data-copy={e.nko}>
-                    N'Ko
-                  </button>
+                <td>
+                  <div class="copy-cell">
+                    <button type="button" class="copy-btn" data-copy={e.bambara}>
+                      Latin
+                    </button>
+                    <button type="button" class="copy-btn" data-copy={e.nko}>
+                      N'Ko
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -215,7 +217,7 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     }
 
     .np-select {
-      padding: 0.7rem 0.9rem;
+      padding: 0.72rem 2.2rem 0.72rem 1rem;
       border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 0.92rem;
@@ -251,25 +253,32 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
 
     .np-table th {
       text-align: left;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1.25rem;
       background: var(--kan-blue-50);
       color: var(--kan-blue-900);
       font-size: 0.86rem;
       border-bottom: 1px solid var(--kan-border);
+      white-space: nowrap;
     }
 
     .np-table td {
-      padding: 0.7rem 1rem;
+      padding: 0.85rem 1.25rem;
       border-bottom: 1px solid var(--kan-border);
       font-size: 0.94rem;
+      vertical-align: middle;
     }
 
     .np-table tr:hover td {
       background: var(--kan-orange-50);
     }
 
-    .nko-cell {
-      font-size: 1.25rem;
+    .nko-td {
+      text-align: left;
+    }
+
+    .nko-text {
+      display: inline-block;
+      font-size: 1.3rem;
       line-height: 1.6;
       color: var(--kan-text);
     }
