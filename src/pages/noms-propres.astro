@@ -13,19 +13,50 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
         <h1>Noms propres</h1>
         <p>Villes, lieux, pays et noms écrits en français, en bambara latin et en N'Ko.</p>
       </div>
-      <a href="/contact" class="btn-orange">
+      <a
+        href="mailto:contact@malihub.digital?subject=Proposition%20de%20nom%20propre%20(Bamanankan)&body=Nom%20en%20fran%C3%A7ais%20%3A%20%0ABambara%20latin%20%3A%20%0AN'Ko%20%3A%20%0ACat%C3%A9gorie%20(lieu%2C%20personne%2C%20institution...)%20%3A%20"
+        class="btn-orange"
+      >
         Proposer un nom propre
       </a>
     </div>
   </section>
 
   <main class="kan-container np-main">
+    <section class="intro-box" aria-label="Présentation du répertoire des noms propres">
+      <div class="intro-grid">
+        <div class="intro-col">
+          <span class="lang-tag">Français</span>
+          <p>
+            Ce répertoire rassemble les noms de villes, de lieux, de pays et de personnes en français,
+            en bambara latin et en N'Ko. Il est construit de façon ouverte à partir des usages du Mali
+            et chacun peut proposer un ajout ou une correction.
+          </p>
+        </div>
+        <div class="intro-col">
+          <span class="lang-tag">Bamanankan</span>
+          <p>
+            Nìn tɔgɔgafe bɛ duguw, yɔrɔw, jamanaw ani mɔgɔw tɔgɔw lajɛ faransɛkan, bamanankan latɛn ni
+            N'Ko na. A dilanna ka kɛɲɛ ni Mali kɔnɔ baarakɛcogo ye, wa bɛɛ bɛ se ka tɔgɔ kura walima
+            ladilikan ci.
+          </p>
+        </div>
+        <div class="intro-col">
+          <span class="lang-tag">ߒߞߏ</span>
+          <p dir="rtl" class="font-nko nko-intro">
+            ߣߌ߲߬ ߕߐߜߐߜߊߝߋ ߓߍ߫ ߘߎߜߎߥߎ߬߸ ߦߐߙߐߥߎ߬߸ ߖߊߡߊߣߊߥߎ߬ ߊ߬ ߣߌ߫ ߡߐߜߐߥߎ߬ ߕߐߜߐߥߎ߬ ߟߊߖߍ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߣߊ.
+            ߊ ߘߌߟߊ߲ߠߊ ߞߊ ߞߍߢߍ ߣߌ ߡߊߟߌ ߞߣߐ߫ ߓߊ߯ߙߊߞߍߗߏߜߏ ߦߋ߫߸ ߥߊ ߓߍ߯ ߓߍ߫ ߛߋ ߞߊ ߕߐߜߐ ߞߎߙߊ ߥߊ߬ߟߌ߬ߡߊ ߟߊߘߌߟߌߞߊ߲ ߗߌ.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <div class="np-toolbar">
       <input
         id="np-search"
         type="search"
         class="np-input"
-        placeholder="Rechercher un nom (ex. Bamako, Sikasso, Mali…)"
+        placeholder="Rechercher un nom sans tons ni accents (ex. bamako, segou, mali, ߓߡߊߞߐ…)"
         aria-label="Rechercher un nom propre"
       />
       <select id="np-category" class="np-select" aria-label="Filtrer par catégorie">
@@ -46,22 +77,25 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
               <th>Bambara latin</th>
               <th>N'Ko (Mali)</th>
               <th>Catégorie</th>
-              <th>Action</th>
+              <th>Copier</th>
             </tr>
           </thead>
           <tbody id="np-tbody">
             {entries.map((e) => (
               <tr
-                data-search={`${e.french} ${e.bambara} ${e.nko} ${e.category}`.toLowerCase()}
+                data-search={`${e.french} ${e.bambara} ${e.nko} ${e.category}`}
                 data-cat={e.category}
               >
                 <td><strong>{e.french}</strong></td>
                 <td>{e.bambara}</td>
                 <td dir="rtl" class="font-nko nko-cell">{e.nko}</td>
                 <td><span class="cat-pill">{e.category || 'général'}</span></td>
-                <td>
-                  <button type="button" class="copy-nko-btn" data-nko={e.nko}>
-                    Copier N'Ko
+                <td class="copy-cell">
+                  <button type="button" class="copy-btn" data-copy={e.bambara}>
+                    Latin
+                  </button>
+                  <button type="button" class="copy-btn" data-copy={e.nko}>
+                    N'Ko
                   </button>
                 </td>
               </tr>
@@ -113,6 +147,52 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     .np-main {
       padding-top: 1.75rem;
       padding-bottom: 3.5rem;
+    }
+
+    .intro-box {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--kan-shadow);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 860px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .intro-col p {
+      margin: 0.4rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--kan-muted);
+    }
+
+    .nko-intro {
+      font-size: 1.05rem !important;
+      line-height: 1.8 !important;
+      color: var(--kan-text) !important;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--kan-blue-800);
+      background: var(--kan-blue-50);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
     }
 
     .np-toolbar {
@@ -204,18 +284,24 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
       border-radius: 999px;
     }
 
-    .copy-nko-btn {
+    .copy-cell {
+      white-space: nowrap;
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .copy-btn {
       background: var(--kan-surface-elevated);
       border: 1px solid var(--kan-border-strong);
       color: var(--kan-blue-800);
       border-radius: 8px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
+      padding: 0.3rem 0.62rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .copy-nko-btn:hover {
+    .copy-btn:hover {
       border-color: var(--kan-orange-500);
       color: var(--kan-orange-600);
       background: var(--kan-orange-50);
@@ -226,17 +312,36 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     const searchEl = document.getElementById('np-search') as HTMLInputElement;
     const catEl = document.getElementById('np-category') as HTMLSelectElement;
     const countEl = document.getElementById('np-count') as HTMLSpanElement;
-    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#np-tbody tr'));
+    const tbody = document.getElementById('np-tbody') as HTMLTableSectionElement;
+    const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('tr'));
+
+    function normalizeQuery(str: string): string {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[\u07EB-\u07F3]/g, '')
+        .replace(/ɔ/g, 'o')
+        .replace(/ɛ/g, 'e')
+        .replace(/ɲ/g, 'ny')
+        .replace(/ŋ/g, 'ng');
+    }
+
+    const indexedRows = rows.map((row) => ({
+      row,
+      norm: normalizeQuery(row.dataset.search || ''),
+      cat: row.dataset.cat || '',
+    }));
 
     function filterRows() {
-      const q = searchEl.value.trim().toLowerCase();
+      const q = normalizeQuery(searchEl.value.trim());
       const cat = catEl.value;
       let visible = 0;
-      for (const row of rows) {
-        const matchQ = !q || (row.dataset.search || '').includes(q);
-        const matchCat = !cat || row.dataset.cat === cat;
+      for (const item of indexedRows) {
+        const matchQ = !q || item.norm.includes(q);
+        const matchCat = !cat || item.cat === cat;
         const show = matchQ && matchCat;
-        row.hidden = !show;
+        item.row.hidden = !show;
         if (show) visible++;
       }
       countEl.textContent = `${visible} nom${visible > 1 ? 's' : ''}`;
@@ -245,16 +350,17 @@ const categories = Array.from(new Set(entries.map((e) => e.category).filter(Bool
     searchEl.addEventListener('input', filterRows);
     catEl.addEventListener('change', filterRows);
 
-    document.querySelectorAll<HTMLButtonElement>('.copy-nko-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const val = btn.dataset.nko || '';
-        await navigator.clipboard.writeText(val);
-        const prev = btn.textContent;
-        btn.textContent = 'Copié !';
-        setTimeout(() => {
-          btn.textContent = prev;
-        }, 1200);
-      });
+    tbody.addEventListener('click', async (ev) => {
+      const target = ev.target as HTMLElement;
+      const btn = target.closest<HTMLButtonElement>('.copy-btn');
+      if (!btn) return;
+      const val = btn.dataset.copy || '';
+      await navigator.clipboard.writeText(val);
+      const prev = btn.textContent;
+      btn.textContent = 'Copié !';
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1100);
     });
   </script>
 </Layout>

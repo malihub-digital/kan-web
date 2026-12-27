@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getDictionaryStats, searchDictionary } from '../lib/dictionary-db';
+
+const stats = getDictionaryStats();
+const initial = searchDictionary({ q: '', limit: 30, offset: 0 });
 ---
 
 <Layout title="Dictionnaire">
@@ -7,31 +11,147 @@ import Layout from '../layouts/Layout.astro';
     <div class="kan-container banner-row">
       <div>
         <h1>Dictionnaire</h1>
-        <p>Rechercher un mot en français, en bambara latin et en N'Ko.</p>
+        <p>
+          Rechercher parmi <strong>{stats.total.toLocaleString('fr-FR')}</strong> entrées en français,
+          bambara latin et N'Ko, sans avoir besoin de saisir les tons ni les accents.
+        </p>
       </div>
-      <a href="/contact" class="btn-orange">
+      <a
+        href="mailto:contact@malihub.digital?subject=Proposition%20de%20mot%20(Dictionnaire%20Bamanankan)&body=Mot%20en%20fran%C3%A7ais%20%3A%20%0ABambara%20latin%20%3A%20%0AN'Ko%20%3A%20%0AExemple%20d'usage%20%3A%20"
+        class="btn-orange"
+      >
         Proposer un mot
       </a>
     </div>
   </section>
 
   <main class="kan-container dict-main">
-    <div class="dict-card">
-      <span class="dict-badge">En préparation</span>
-      <h2>Le lexique en ligne arrive bientôt</h2>
-      <p>
-        Nous préparons la mise en ligne du dictionnaire complet permettant de rechercher
-        instantanément un mot en français, en bambara latin avec les tons et en N'Ko.
-      </p>
-      <p>
-        En attendant, vous pouvez déjà consulter la liste des <a href="/noms-propres">noms propres</a>
-        ou nous envoyer vos suggestions d'entrées par email.
-      </p>
-      <div class="dict-actions">
-        <a href="/noms-propres" class="btn-blue">Voir les noms propres</a>
-        <a href="/contact" class="btn-orange">
-          Nous contacter
+    <section class="intro-box" aria-label="Présentation du dictionnaire">
+      <div class="intro-grid">
+        <div class="intro-col">
+          <span class="lang-tag">Français</span>
+          <p>
+            Ce dictionnaire rassemble des mots issus de lexiques ouverts en français, en bambara latin
+            et en N'Ko. Il est en construction continue : chaque visiteur peut proposer un ajout ou une
+            correction.
+          </p>
+        </div>
+        <div class="intro-col">
+          <span class="lang-tag">Bamanankan</span>
+          <p>
+            Nìn daɲɛgafe bɛ daɲɛw lajɛ ka bɔ daɲɛgafe dayɛlɛlenw na faransɛkan, bamanankan latɛn ni
+            N'Ko sɛbɛnni na. Ni N'Ko sɛbɛnni bɔra daɲɛgafe sɛbɛnlen kɔnɔ, a bɛ jira ko a sɛmɛntiyalen
+            don. Ni a yɛlɛmana ka bɔ bamanankan latɛn na, a bɛ jira ko a yɛlɛmalen don.
+          </p>
+        </div>
+        <div class="intro-col">
+          <span class="lang-tag">ߒߞߏ</span>
+          <p dir="rtl" class="font-nko nko-intro">
+            ߣߌ߲߬ ߘߊߢߍߜߊߝߋ ߓߍ߫ ߘߊߢߍߥߎ߬ ߟߊߖߍ ߞߊ ߓߐ ߘߊߢߍߜߊߝߋ ߘߊߦߍߟߍߟߋ߲ߥߎ߬ ߣߊ ߝߊߙߊ߲ߛߍߞߊ߲߸ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߣߊ.
+            ߣߌ ߒߞߏ ߛߍߓߍ߲ߠߌ ߓߐߙߊ ߘߊߢߍߜߊߝߋ ߛߍߓߍ߲ߟߋ߲ ߞߣߐ߫߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߛߍߡߍ߲ߕߌߦߊߟߋ߲ ߘߏ߲.
+            ߣߌ ߊ ߦߍߟߍߡߊߣߊ ߞߊ ߓߐ ߓߡߊߣߊߞߊ߲ ߟߊߕߍ߲ ߣߊ߸ ߊ ߓߍ߫ ߖߌߙߊ ߞߏ ߊ ߦߍߟߍߡߊߟߋ߲ ߘߏ߲.
+          </p>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-item">
+          <span class="badge-attested">Attesté</span>
+          <span>
+            Écriture N'Ko issue directement d'un dictionnaire ou lexique publié ({stats.attested.toLocaleString('fr-FR')} entrées).
+          </span>
+        </div>
+        <div class="legend-item">
+          <span class="badge-transcoded">Transcodé</span>
+          <span>
+            Écriture N'Ko convertie automatiquement depuis le bambara latin tonal Bamadaba ({stats.transcoded.toLocaleString('fr-FR')} entrées).
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="dict-toolbar">
+      <input
+        id="dict-search"
+        type="search"
+        class="dict-input"
+        placeholder="Rechercher un mot (ex. eau, ji, baara, kono, ߓߊ߯ߙߊ…)"
+        aria-label="Rechercher dans le dictionnaire"
+        autocomplete="off"
+      />
+      <select id="dict-lang" class="dict-select" aria-label="Langue de recherche">
+        <option value="all">Toutes les langues</option>
+        <option value="fr">Français</option>
+        <option value="bm">Bambara latin</option>
+        <option value="nko">N'Ko</option>
+      </select>
+      <select id="dict-nko" class="dict-select" aria-label="Filtrer par écriture N'Ko">
+        <option value="all">Toutes les entrées</option>
+        <option value="has_nko">Avec N'Ko</option>
+        <option value="attested">N'Ko attesté uniquement</option>
+      </select>
+      <span id="dict-status" class="dict-count">Aperçu initial</span>
+    </div>
+
+    <div class="dict-table-card">
+      <div class="dict-table-wrap">
+        <table class="dict-table">
+          <thead>
+            <tr>
+              <th>Bambara latin</th>
+              <th>Français</th>
+              <th>N'Ko</th>
+              <th>Origine N'Ko</th>
+              <th>Copier</th>
+            </tr>
+          </thead>
+          <tbody id="dict-tbody">
+            {initial.entries.map((e) => (
+              <tr>
+                <td>
+                  <strong>{e.bm_tonal}</strong>
+                  {e.pos && <span class="pos-tag">{e.pos}</span>}
+                </td>
+                <td>{e.fr || '—'}</td>
+                <td dir="rtl" class="font-nko nko-cell">{e.nko || '—'}</td>
+                <td>
+                  {e.nko_status === 'attested' && <span class="badge-attested">Attesté</span>}
+                  {e.nko_status === 'transcoded' && <span class="badge-transcoded">Transcodé</span>}
+                  {e.nko_status === 'none' && <span class="badge-none">—</span>}
+                </td>
+                <td class="copy-cell">
+                  {e.bm_tonal && (
+                    <button type="button" class="copy-btn" data-copy={e.bm_tonal}>
+                      Latin
+                    </button>
+                  )}
+                  {e.nko && (
+                    <button type="button" class="copy-btn" data-copy={e.nko}>
+                      N'Ko
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="dict-empty" class="dict-empty" hidden>
+        <p>Aucun mot trouvé pour cette recherche.</p>
+        <a
+          id="dict-propose-link"
+          href="mailto:contact@malihub.digital?subject=Proposition%20de%20mot%20(Dictionnaire%20Bamanankan)"
+          class="btn-orange"
+        >
+          Proposer ce mot par email
         </a>
+      </div>
+
+      <div id="dict-more-wrap" class="dict-more-wrap" hidden={!initial.hasMore}>
+        <button id="dict-more-btn" type="button" class="btn-more">
+          Afficher plus de résultats
+        </button>
       </div>
     </div>
   </main>
@@ -59,60 +179,8 @@ import Layout from '../layouts/Layout.astro';
 
     .page-banner p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       font-size: 0.96rem;
-    }
-
-    .dict-main {
-      padding-top: 2.25rem;
-      padding-bottom: 3.5rem;
-    }
-
-    .dict-card {
-      background: var(--kan-surface);
-      border: 1px solid var(--kan-border);
-      border-top: 4px solid var(--kan-blue-700);
-      border-radius: 16px;
-      padding: 2rem;
-      max-width: 720px;
-      box-shadow: var(--kan-shadow);
-    }
-
-    .dict-badge {
-      display: inline-block;
-      background: var(--kan-orange-50);
-      color: var(--kan-orange-600);
-      border: 1px solid var(--kan-orange-100);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
-    .dict-card h2 {
-      margin: 0 0 0.65rem;
-      font-size: 1.35rem;
-      color: var(--kan-text);
-    }
-
-    .dict-card p {
-      margin: 0 0 0.9rem;
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: var(--kan-muted);
-    }
-
-    .dict-card a:not(.btn-orange):not(.btn-blue) {
-      color: var(--kan-blue-700);
-      font-weight: 600;
-    }
-
-    .dict-actions {
-      margin-top: 1.35rem;
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
     }
 
     .btn-orange {
@@ -123,17 +191,383 @@ import Layout from '../layouts/Layout.astro';
       padding: 0.7rem 1.2rem;
       border-radius: 10px;
       font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+      display: inline-block;
     }
 
-    .btn-blue {
-      background: var(--kan-blue-50);
-      color: var(--kan-blue-800);
-      border: 1px solid var(--kan-blue-100);
-      text-decoration: none;
+    .dict-main {
+      padding-top: 1.75rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .intro-box {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--kan-shadow);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 860px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .intro-col p {
+      margin: 0.4rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--kan-muted);
+    }
+
+    .nko-intro {
+      font-size: 1.05rem !important;
+      line-height: 1.8 !important;
+      color: var(--kan-text) !important;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.7rem 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--kan-blue-800);
+      background: var(--kan-blue-50);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .legend-bar {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--kan-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.75rem;
+      font-size: 0.86rem;
+      color: var(--kan-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-attested {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-transcoded {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-none {
+      color: var(--kan-muted);
+      font-size: 0.82rem;
+    }
+
+    .dict-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .dict-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--kan-border-strong);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: var(--kan-surface);
+      color: var(--kan-text);
+    }
+
+    .dict-select {
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--kan-border-strong);
       border-radius: 10px;
       font-size: 0.9rem;
+      background: var(--kan-surface);
+      color: var(--kan-text);
+    }
+
+    .dict-count {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--kan-blue-700);
+      background: var(--kan-blue-50);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .dict-table-card {
+      background: var(--kan-surface);
+      border: 1px solid var(--kan-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--kan-shadow);
+    }
+
+    .dict-table-wrap {
+      overflow-x: auto;
+    }
+
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .dict-table th {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-900);
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--kan-border);
+    }
+
+    .dict-table td {
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--kan-border);
+      font-size: 0.94rem;
+      vertical-align: middle;
+    }
+
+    .dict-table tr:hover td {
+      background: var(--kan-orange-50);
+    }
+
+    .pos-tag {
+      margin-left: 0.4rem;
+      font-size: 0.74rem;
+      color: var(--kan-muted);
+      background: var(--kan-surface-soft);
+      border: 1px solid var(--kan-border);
+      padding: 0.08rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .nko-cell {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--kan-text);
+    }
+
+    .copy-cell {
+      white-space: nowrap;
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .copy-btn {
+      background: var(--kan-surface-elevated);
+      border: 1px solid var(--kan-border-strong);
+      color: var(--kan-blue-800);
+      border-radius: 8px;
+      padding: 0.3rem 0.62rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--kan-orange-500);
+      color: var(--kan-orange-600);
+      background: var(--kan-orange-50);
+    }
+
+    .dict-empty {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--kan-muted);
+    }
+
+    .dict-empty p {
+      margin: 0 0 1rem;
+    }
+
+    .dict-more-wrap {
+      text-align: center;
+      padding: 1rem;
+      border-top: 1px solid var(--kan-border);
+    }
+
+    .btn-more {
+      background: var(--kan-blue-50);
+      color: var(--kan-blue-900);
+      border: 1px solid var(--kan-border-strong);
+      border-radius: 10px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-more:hover {
+      background: var(--kan-orange-50);
+      border-color: var(--kan-orange-500);
+      color: var(--kan-orange-700);
     }
   </style>
+
+  <script>
+    const searchEl = document.getElementById('dict-search') as HTMLInputElement;
+    const langEl = document.getElementById('dict-lang') as HTMLSelectElement;
+    const nkoEl = document.getElementById('dict-nko') as HTMLSelectElement;
+    const statusEl = document.getElementById('dict-status') as HTMLSpanElement;
+    const tbody = document.getElementById('dict-tbody') as HTMLTableSectionElement;
+    const emptyEl = document.getElementById('dict-empty') as HTMLDivElement;
+    const proposeLink = document.getElementById('dict-propose-link') as HTMLAnchorElement;
+    const moreWrap = document.getElementById('dict-more-wrap') as HTMLDivElement;
+    const moreBtn = document.getElementById('dict-more-btn') as HTMLButtonElement;
+
+    let currentOffset = 0;
+    const PAGE_SIZE = 30;
+    let debounceTimer: number | undefined;
+    let activeController: AbortController | null = null;
+
+    function esc(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderRow(e: any): string {
+      const badge =
+        e.nko_status === 'attested'
+          ? '<span class="badge-attested">Attesté</span>'
+          : e.nko_status === 'transcoded'
+          ? '<span class="badge-transcoded">Transcodé</span>'
+          : '<span class="badge-none">—</span>';
+
+      const posHtml = e.pos ? `<span class="pos-tag">${esc(e.pos)}</span>` : '';
+      const copyLatin = e.bm_tonal
+        ? `<button type="button" class="copy-btn" data-copy="${esc(e.bm_tonal)}">Latin</button>`
+        : '';
+      const copyNko = e.nko
+        ? `<button type="button" class="copy-btn" data-copy="${esc(e.nko)}">N'Ko</button>`
+        : '';
+
+      return `<tr>
+        <td><strong>${esc(e.bm_tonal || '—')}</strong>${posHtml}</td>
+        <td>${esc(e.fr || '—')}</td>
+        <td dir="rtl" class="font-nko nko-cell">${esc(e.nko || '—')}</td>
+        <td>${badge}</td>
+        <td class="copy-cell">${copyLatin}${copyNko}</td>
+      </tr>`;
+    }
+
+    async function fetchResults(append = false) {
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+
+      const q = searchEl.value.trim();
+      const lang = langEl.value;
+      const nko = nkoEl.value;
+
+      if (!append) {
+        currentOffset = 0;
+        statusEl.textContent = 'Recherche…';
+      }
+
+      const params = new URLSearchParams({
+        q,
+        lang,
+        nko,
+        limit: String(PAGE_SIZE),
+        offset: String(currentOffset),
+      });
+
+      try {
+        const res = await fetch(`/api/dictionary?${params.toString()}`, {
+          signal: activeController.signal,
+        });
+        if (!res.ok) throw new Error('HTTP error');
+        const data = await res.json();
+
+        const html = (data.entries || []).map(renderRow).join('');
+        if (append) {
+          tbody.insertAdjacentHTML('beforeend', html);
+        } else {
+          tbody.innerHTML = html;
+        }
+
+        const totalShown = tbody.querySelectorAll('tr').length;
+        emptyEl.hidden = totalShown > 0;
+        moreWrap.hidden = !data.hasMore;
+
+        if (totalShown === 0 && q) {
+          proposeLink.href = `mailto:contact@malihub.digital?subject=${encodeURIComponent(
+            `Proposition de mot : ${q}`
+          )}&body=${encodeURIComponent(`Mot recherché : ${q}\nBambara latin : \nN'Ko : \nSens en français : `)}`;
+        }
+
+        if (!q) {
+          statusEl.textContent = `Aperçu (${totalShown} mots)`;
+        } else {
+          statusEl.textContent = data.hasMore
+            ? `${totalShown}+ résultats`
+            : `${totalShown} résultat${totalShown > 1 ? 's' : ''}`;
+        }
+      } catch (err: any) {
+        if (err?.name === 'AbortError') return;
+        statusEl.textContent = 'Erreur de recherche';
+      }
+    }
+
+    function scheduleSearch() {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => fetchResults(false), 180);
+    }
+
+    searchEl.addEventListener('input', scheduleSearch);
+    langEl.addEventListener('change', () => fetchResults(false));
+    nkoEl.addEventListener('change', () => fetchResults(false));
+    moreBtn.addEventListener('click', () => {
+      currentOffset += PAGE_SIZE;
+      fetchResults(true);
+    });
+
+    tbody.addEventListener('click', async (ev) => {
+      const target = ev.target as HTMLElement;
+      const btn = target.closest<HTMLButtonElement>('.copy-btn');
+      if (!btn) return;
+      const val = btn.dataset.copy || '';
+      await navigator.clipboard.writeText(val);
+      const prev = btn.textContent;
+      btn.textContent = 'Copié !';
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1100);
+    });
+  </script>
 </Layout>
