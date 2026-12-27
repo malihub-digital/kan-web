@@ -122,16 +122,10 @@ function formatPos(pos: string): { label: string; desc: string } | null {
         id="dict-search"
         type="search"
         class="dict-input"
-        placeholder="Rechercher un mot (ex. eau, ji, baara, kono, ߓߊ߯ߙߊ…)"
+        placeholder="Rechercher en français, bambara latin ou N'Ko (ex. eau, ji, baara, ߓߊ߯ߙߊ…)"
         aria-label="Rechercher dans le dictionnaire"
         autocomplete="off"
       />
-      <select id="dict-lang" class="dict-select" aria-label="Langue de recherche">
-        <option value="all">Toutes les langues</option>
-        <option value="fr">Français</option>
-        <option value="bm">Bambara latin</option>
-        <option value="nko">N'Ko</option>
-      </select>
       <span id="dict-status" class="dict-count">Aperçu initial</span>
     </div>
 
@@ -583,7 +577,6 @@ function formatPos(pos: string): { label: string; desc: string } | null {
 
   <script>
     const searchEl = document.getElementById('dict-search') as HTMLInputElement;
-    const langEl = document.getElementById('dict-lang') as HTMLSelectElement;
     const statusEl = document.getElementById('dict-status') as HTMLSpanElement;
     const tbody = document.getElementById('dict-tbody') as HTMLTableSectionElement;
     const emptyEl = document.getElementById('dict-empty') as HTMLDivElement;
@@ -662,7 +655,6 @@ function formatPos(pos: string): { label: string; desc: string } | null {
       activeController = new AbortController();
 
       const q = searchEl.value.trim();
-      const lang = langEl.value;
 
       if (!append) {
         currentOffset = 0;
@@ -671,7 +663,6 @@ function formatPos(pos: string): { label: string; desc: string } | null {
 
       const params = new URLSearchParams({
         q,
-        lang,
         limit: String(PAGE_SIZE),
         offset: String(currentOffset),
       });
@@ -719,7 +710,6 @@ function formatPos(pos: string): { label: string; desc: string } | null {
     }
 
     searchEl.addEventListener('input', scheduleSearch);
-    langEl.addEventListener('change', () => fetchResults(false));
     moreBtn.addEventListener('click', () => {
       currentOffset += PAGE_SIZE;
       fetchResults(true);
